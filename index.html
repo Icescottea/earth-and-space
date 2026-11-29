@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Earth and Space Architects</title>
+<link rel="icon" href="logo.png" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('loading')</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
 <style>
 :root{--ink:#000;--paper:#fff;--grey:#8a8a8a;--line:#d9d9d9;color-scheme:light;
@@ -15,6 +19,15 @@ html.lenis,html.lenis body{height:auto}
 .rv{opacity:0;transform:translateY(56px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 *,*::before,*::after{box-sizing:inherit}
+html.loading{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility 0s .7s;animation:loaderOut .01s 6s forwards}
+#loader.done{opacity:0;visibility:hidden}
+#loader img{width:clamp(88px,14vw,160px);height:auto;opacity:0;animation:logoIn .5s ease forwards,logoPulse 1s ease-in-out .15s 2}
+@keyframes logoIn{to{opacity:1}}
+@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes loaderOut{to{opacity:0;visibility:hidden}}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:30px;width:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-stretch:100%;line-height:1.5}
 a{color:inherit}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -41,9 +54,6 @@ img{display:block;max-width:100%}
 .slide.on{opacity:1;visibility:visible;transition-delay:0s}
 .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 7s linear}
 .slide.on img{transform:scale(1)}
-.hctrl{position:absolute;right:24px;bottom:24px;z-index:6;display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
-.hctrl button{font:inherit;font-size:16px;width:36px;height:36px;border-radius:50%;border:1px solid #fff;background:rgba(0,0,0,.25);color:#fff;cursor:pointer}
-.hctrl button:hover{background:#fff;color:#000}
 .reel{--m:5;overflow:hidden;margin-bottom:56px}
 .rt{display:flex;gap:12px}
 .rt .it{flex:0 0 calc((100% - 12px*(var(--m) - 1))/var(--m));min-width:0;aspect-ratio:3/2;overflow:hidden;background-size:cover}
@@ -131,8 +141,8 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 
 footer{position:relative;z-index:2;background:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--ink);padding:20px 24px;font-size:13px;margin:0 -24px}
 @media(max-width:860px){
-.nav ul{gap:14px;font-size:13px}.nav b{font-size:13px}
-#home{height:70vh;min-height:360px}.reel{--m:2}.hctrl{right:16px;bottom:16px}
+.nav ul{gap:14px;font-size:13px}.nav b{font-size:13px}.brand img{height:24px}
+#home{height:70vh;min-height:360px}.reel{--m:2}
 .strip{padding:0 16px;gap:16px;font-size:13px}
 .carousel{--n:1}
 .dfeat{grid-template-columns:1fr;gap:24px}.jg{margin:0 -16px}
@@ -140,13 +150,14 @@ footer{position:relative;z-index:2;background:#fff;display:flex;justify-content:
 section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;padding:20px 16px}
 }
 @media(max-width:480px){.nav ul li:nth-child(n+3){display:none}.strip .loc{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){#loader img{animation:logoIn .3s forwards}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><img src="logo.png" alt=""></div>
 
 <header class="nav">
-  <b>Earth and Space Architects</b>
+  <a class="brand" href="#home"><img src="logo.png" alt="" width="30" height="30"><b>Earth and Space Architects</b></a>
   <ul><li><a href="#contact">Contact</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#team">Team</a></li></ul>
 </header>
 
@@ -154,17 +165,16 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
 <section id="home" aria-label="Selected projects">
   <div class="hero" id="hero"></div>
   <h1 class="hero-title">Earth and Space<br>Architects</h1>
-  <div class="hctrl"><span id="heroCount"></span><button id="hPrev" aria-label="Previous image">&larr;</button><button id="hNext" aria-label="Next image">&rarr;</button></div>
 </section>
 
 <section id="contact" aria-label="Contact">
   <div class="strip">
-    <a href="mailto:earthandspace.a@gmail.com">earthandspace.a@gmail.com</a>
-    <a href="tel:+94777487761">+94 777 487 761  |  +94 112 081 570</a>
-    <span class="loc">209/1, Kirula Road, Colombo 00500, Sri Lanka</span> 
+    <a href="mailto:studio@earthandspace.example">studio@earthandspace.example</a>
+    <a href="tel:+000000000000">+00 000 000 000</a>
+    <span class="loc">12 Studio Lane, City, Country</span>
     <button class="mapbtn" id="mapBtn" aria-expanded="false" aria-controls="mapWrap">Show map</button>
   </div>
-  <div class="mapwrap" id="mapWrap"><div><div class="map"><iframe id="mapFrame" title="Studio location" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.968786344749!2d79.87517445791724!3d6.8943370278352125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25bb318566529%3A0xa50566b442a06a88!2sEarth%20%26%20Space%20Architects!5e0!3m2!1sen!2slk!4v1795941463160!5m2!1sen!2slk"></iframe></div></div></div>
+  <div class="mapwrap" id="mapWrap"><div><div class="map"><iframe id="mapFrame" title="Studio location" data-src="https://www.google.com/maps?q=Colombo&output=embed"></iframe></div></div></div>
 </section>
 
 <section id="portfolio">
@@ -324,8 +334,8 @@ function artSvg(seed,hue){
 }
 const projects=[
  {s:'kalundawa-retreat-dambulla',n:'Kalundawa Retreat',t:'Residential',y:2018,l:'Dambulla',a:'420 m²',h:28,d:'Kalundewa Retreat in Dambulla is nestled within a 106-acre property with strong biodiversity, integrated water bodies and agricultural fields. Dambulla is in the center of Sri Lanka on the northern border of central hills and beginning of the dry zone, mostly affected by the Northeast Monsoon. The Design Intention was to minimize the impact on given environment and protect the natural beauty of the site, through the Design – during Construction –Running & Maintenance. Retreat was originally started more than a decade ago with a family chalet more as owner’s holiday home, which subsequently turned as hospitality venture. Over the years with environment sensitive approach maintained and public interest gathered demanded expansion of the function. The Design approach of Rebooting Existing Architecture was very subtle & sensitive to complement the existing character and environment whilst being robust in function. Most of the design principals of existing approach was maintained, such as lightly touched ground, undisturbed natural patterns, vegetation, and wildlife habitats were conserved. Less consumption, usage of renewable energy, organic farming within the site helps in creating awareness on sustainability. Light and elegant structures provide an experience of being one with nature. Spaces are designed in such a way that one can experience the seamless flow of nature with the cycle of time, both from the inside and out. Each location is treated sensitively without disturbing the existing landscape. Mix of materials - burned bricks, raw concrete, glass, and timber helped to achieve language & character that Kalundewa demanded. Two water chalets and chemical free-swimming pool was added in 2018 as the phase III of the project which was originally started back in 2007. Principal materials that REBOOT the Existing Character Local burnt bricks & Teak Timber – Design of each building is such, it has only one main wall which, is structural, functional, and architectural. We designed this wall as an un-plastered raw brick wall. Nature of local material & workmanship has helped in achieving the expected architectural character, which compliments the character of the place and function. Being a boutique hotel, this is an experiencing place where space is so significant to offer a memorable experience to the user. We have designed to experience the feel of the destination, climatic changes in the environment and weather patterns unique to the area. We wanted user to expose themselves, touch, and feel the changes in the environment, even the monsoon. Enjoy watching from enclosed inside, transitional verandah, or from completely open terrace or outside. Observe the beauty of the nature, drama of the monsoon. We want user to understand the destination during deferent time of the year, consider monsoon as appositive factor, rather than a negative factor that always try to keep away from the spaces and buildings. Monsoon comes and go spaces remains same, watch them carefully before, during and after. It is interesting to see how nature takes over the building, grow mature and adopt to climatic conditions, more than anything how user engaged and enjoy the seasonal changes including behavior of monsoon. On the other hand, though we have used lot of glass, we have made them all openable as user wish allowing enough cross ventilation. High volume internal spaces escape internal heat gain through narrow gaps on top, long extended overhangs and tree shades helps to keep away direct hit of sunlight on glass facades. We have used very minimum barrier between in & out, reinforcing the relationship from Inside to outside while strengthening harmonious relationship between man & nature.'},
+ {s:'kurunduketiya-retreat-kalawana',n:'Kurunduketiya Retreat',t:'Commercial',y:2024,l:'Kalawana',a:'6,800 m²',h:215,d:'Kalawana is within the proximity of “Sinharaja” Rain Forest, which is considered as one of the world Heritage Sites of Sri Lanka. This Property got a large extent of land (about 120A) with varied contour formations, thick forest covers, lite forest covers, cinnamon plantations of about 60A. it has a very strong environment characteristics that leads to various opportunities for the users. Property is totally isolated from the main arteries & connectivity signals, only a 4-wheel drive could take you up and let you be away from people and be with the nature. This site is affected by both monsoons; however Southwest Monsoon is very active here than Northeast Monsoon. As a place of unique experience, spaces need to play vital role in providing unique spatial experience to the user. We have designed to experience the feel of the destination, climatic changes in the environment and weather patterns unique to the area. We wanted to simply create a spatial pavilion which allow user to expose themselves, touch, and feel get wet in the monsoon. Option of watching from enclosed inside, transitional verandah or from open terrace or outside. Observe the beauty of the nature, density of rain drops, frequency of flow, variation of ripples on water, calm rhythm of cascading water, noisy wild flow of fall, changing colour of water simply the drama of monsoon, on the other hand cycle of changes in the environment from rising sun to setting sun and beyond on dark to full moon. We want user to understand the destination during deferent time of the year, consider monsoon as appositive factor, rather than a negative factor that always try to keep away from the spaces and buildings. Monsoon comes and go spaces remains same, watch them carefully before, during and after. It is interesting to see how nature takes over the building, grow mature and adopt to climatic conditions, more than anything how user engaged and enjoy the seasonal changes including the monsoon. Building is a transparent canvas with minimum barrier between in & out, reinforcing the relationship from Inside to outside while strengthening harmonious relationship between man & nature. This is a simple and basic plan providing two rooms on either side with a common space in the middle, structure is elevated to accommodate the flow of the stream and existing patterns of movements underneath. Though we used the bottom as the entrance, we have treated the spaces in such away that does not disturb any existing movements. We used local stone, bamboo & timber from the locality while structural steel and aluminium glass doors are brough from Colombo to make the structure looks lite, simple & elegant. Thick stone walls provide a heavy & strong base to hold the lite and transparent structure on top. Two closable (3 side glasses) bedrooms on either side provide enough protection from bad weather when needed to be protected, other areas are designed to explore the drama of monsoon and any other conditions under the roof or outside. In the operation of the place, majority of the staff is village boys from the area, they were given a formal training to make them skill workers.  Thereby income generation opportunities are expanded to local families of the area in concern. We believe a success of this kind of projects needs community participation, - back to community and to develop network of social and financial implications which eventually uplift the lives of the people and their way of life. '},
  {s:'residence-malabe',n:'Malabe Residence',t:'Cultural',y:2021,l:'Malabe',a:'120 m²',h:200,d:'A courtyard workplace with timber floors and a cooled central void. Shared decks on every level replace the corridor.'},
- {s:'kurunduketiya-retreat-kalawana',n:'Kurunduketiya Retreat',t:'Commercial',y:2024,l:'Kalawana',a:'6,800 m²',h:215,d:'Kalawana is within the proximity of “Sinharaja” Rain Forest, which is considered as one of the world Heritage Sites of Sri Lanka. This Property got a large extent of land (about 120A) with varied contour formations, thick forest covers, lite forest covers, cinnamon plantations of about 60A. it has a very strong environment characteristics that leads to various opportunities for the users. Property is totally isolated from the main arteries & connectivity signals, only a 4-wheel drive could take you up and let you be away from people and be with the nature. This site is affected by both monsoons; however Southwest Monsoon is very active here than Northeast Monsoon. As a place of unique experience, spaces need to play vital role in providing unique spatial experience to the user. We have designed to experience the feel of the destination, climatic changes in the environment and weather patterns unique to the area. We wanted to simply create a spatial pavilion which allow user to expose themselves, touch, and feel get wet in the monsoon. Option of watching from enclosed inside, transitional verandah or from open terrace or outside. Observe the beauty of the nature, density of rain drops, frequency of flow, variation of ripples on water, calm rhythm of cascading water, noisy wild flow of fall, changing colour of water simply the drama of monsoon, on the other hand cycle of changes in the environment from rising sun to setting sun and beyond on dark to full moon. We want user to understand the destination during deferent time of the year, consider monsoon as appositive factor, rather than a negative factor that always try to keep away from the spaces and buildings. Monsoon comes and go spaces remains same, watch them carefully before, during and after. It is interesting to see how nature takes over the building, grow mature and adopt to climatic conditions, more than anything how user engaged and enjoy the seasonal changes including the monsoon. Building is a transparent canvas with minimum barrier between in & out, reinforcing the relationship from Inside to outside while strengthening harmonious relationship between man & nature. This is a simple and basic plan providing two rooms on either side with a common space in the middle, structure is elevated to accommodate the flow of the stream and existing patterns of movements underneath. Though we used the bottom as the entrance, we have treated the spaces in such away that does not disturb any existing movements. We used local stone, bamboo & timber from the locality while structural steel and aluminium glass doors are brough from Colombo to make the structure looks lite, simple & elegant. Thick stone walls provide a heavy & strong base to hold the lite and transparent structure on top. Two closable (3 side glasses) bedrooms on either side provide enough protection from bad weather when needed to be protected, other areas are designed to explore the drama of monsoon and any other conditions under the roof or outside. In the operation of the place, majority of the staff is village boys from the area, they were given a formal training to make them skill workers.  Thereby income generation opportunities are expanded to local families of the area in concern. We believe a success of this kind of projects needs community participation, - back to community and to develop network of social and financial implications which eventually uplift the lives of the people and their way of life.'},
  {s:'proposed-residence-rathgama',n:'Proposed Residence in Rathgama',t:'Cultural',y:2023,l:'Rathgama',a:'3,200 m²',h:35,d:'A reading house arranged around a tall light well. Study alcoves step down along its edge.'},
  {s:'proposed-residence-bangalore',n:'Proposed Residence in Bangalore',t:'Interiors',y:2025,l:'Bangalore',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'}
 ];
@@ -333,14 +343,20 @@ projects.forEach((p,i)=>{p.id=i;p.imgs=[0,1,2,3,4].map(k=>pick(IMAGES.projects[i
 const $=s=>document.querySelector(s);
 
 // Home hero carousel
-const hero=$('#hero'),heroHues=[28,200,215,35,0,20,190,30,40,15];
-(L('hero').length?L('hero'):IMAGES.hero).forEach((u,i)=>{const d=document.createElement('div');d.className='slide'+(i?'':' on');
-  d.innerHTML=u.id?pic('hero',u,'100vw','Project image '+(i+1),i>0):`<img alt="Project image ${i+1}" src="${pick(u,700+i,heroHues[i%10])}">`;hero.append(d)});
-const hs=[...hero.children],hc=$('#heroCount');let hi=0,hT;
-const setHero=n=>{hs[hi].classList.remove('on');hi=(n+hs.length)%hs.length;hs[hi].classList.add('on');hc.textContent=String(hi+1).padStart(2,'0')+' / '+hs.length};
-const hStart=()=>{clearInterval(hT);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)hT=setInterval(()=>{if(!document.hidden&&vis.home)setHero(hi+1)},4500)};
-setHero(0);hStart();
-$('#hPrev').onclick=()=>{setHero(hi-1);hStart()};$('#hNext').onclick=()=>{setHero(hi+1);hStart()};
+const hero=$('#hero');
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const heroN=Math.max(10,projects.length);                       // 10 images, or one per project if there are more than 10 projects
+const pools=projects.map(p=>{
+  const list=p.m.length?p.m.map(e=>({g:p.s,e,n:p.n})):p.imgs.map(u=>({u,n:p.n}));
+  return shuf(list.filter(x=>!x.e||x.e.w>x.e.h))});             // landscape images only (width greater than height)
+const picks=pools.filter(pl=>pl.length).map(pl=>pl.shift());    // one from every project that has a landscape image
+picks.push(...shuf(pools.flat()).slice(0,Math.max(0,heroN-picks.length)));
+shuf(picks);
+const hs=picks.map((x,i)=>{const d=document.createElement('div');d.className='slide'+(i?'':' on');hero.append(d);return d});
+const fill=i=>{i=(i+hs.length)%hs.length;const d=hs[i],x=picks[i];if(!d.firstChild)d.innerHTML=x.e?pic(x.g,x.e,'100vw',x.n,false):`<img alt="${x.n}" src="${x.u}">`};
+let hi=0;fill(0);fill(1);                                      // only load the current and next slide
+const setHero=n=>{hs[hi].classList.remove('on');hi=(n+hs.length)%hs.length;fill(hi);fill(hi+1);hs[hi].classList.add('on')};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!document.hidden&&vis.home)setHero(hi+1)},4500);
 
 // Portfolio
 const types=['All',...new Set(projects.map(p=>p.t))];
@@ -462,6 +478,15 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose()
 let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)lbShow(lbk+(d<0?1:-1))});
 inner.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)lbOpen(+g.dataset.k)});
+</script>
+<script>
+(()=>{const l=document.getElementById('loader');if(!l)return;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const min=new Promise(r=>setTimeout(r,calm?500:2200));
+  const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r));
+  const cap=new Promise(r=>setTimeout(r,7000));
+  Promise.race([Promise.all([min,loaded]),cap]).then(()=>{l.classList.add('done');document.documentElement.classList.remove('loading');setTimeout(()=>l.remove(),800)});
+})();
 </script>
 </body>
 </html>
