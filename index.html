@@ -46,7 +46,17 @@ img{display:block;max-width:100%}
 .hctrl button:hover{background:#fff;color:#000}
 .reel{--m:5;overflow:hidden;margin-bottom:56px}
 .rt{display:flex;gap:12px}
-.rt img{flex:0 0 calc((100% - 12px*(var(--m) - 1))/var(--m));min-width:0;aspect-ratio:3/2;object-fit:cover}
+.rt .it{flex:0 0 calc((100% - 12px*(var(--m) - 1))/var(--m));min-width:0;aspect-ratio:3/2;overflow:hidden;background-size:cover}
+.rt .it img{width:100%;height:100%;object-fit:cover}
+picture{display:contents}
+.lz img{opacity:0;transition:opacity .6s}.lz img.ok{opacity:1}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center}
+#lb[hidden]{display:none}
+#lbi img{max-width:96vw;max-height:90vh;width:auto;height:auto;display:block}
+#lb button{position:absolute;font:inherit;color:#fff;background:none;border:1px solid #fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+#lb button:hover{background:#fff;color:#000}
+#lbc{top:16px;right:16px}#lbp{left:16px;top:50%}#lbn{right:16px;top:50%}
+#lbt{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px}
 /* sections */
 section{padding:112px 24px}
 h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spacing:-.03em;line-height:1;margin:0 0 48px}
@@ -81,12 +91,14 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .dfacts dt{color:var(--grey);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
 .dfacts dd{margin:0}
 .dfeat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:40px}
-.dfeat img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.ddesc{margin:0;font-size:clamp(20px,2.4vw,34px);line-height:1.3;letter-spacing:-.01em}
+.fi{cursor:zoom-in;background-size:cover}.fi img{width:100%;height:auto;display:block}
+.ddesc{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-height:24em;overflow-y:auto;padding-right:16px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 #e5e5e5}
+.ddesc:focus-visible{outline-offset:6px}
 .close{font:inherit;font-size:14px;background:none;border:1px solid var(--ink);padding:6px 16px;border-radius:99px;cursor:pointer}
 .close:hover{background:var(--ink);color:#fff}
-.dimgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 -24px}
-.dimgs img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.jg{display:flex;flex-wrap:wrap;gap:10px;margin:0 -24px}
+.gi{cursor:zoom-in;background-size:cover;overflow:hidden}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
 .carousel{--n:3;overflow:hidden}
 .track{display:flex;gap:16px}
 .card{flex:0 0 calc((100% - 16px*(var(--n) - 1))/var(--n));min-width:0;background:none;border:0;padding:0;text-align:left;font:inherit;cursor:pointer}
@@ -123,11 +135,11 @@ footer{position:relative;z-index:2;background:#fff;display:flex;justify-content:
 #home{height:70vh;min-height:360px}.reel{--m:2}.hctrl{right:16px;bottom:16px}
 .strip{padding:0 16px;gap:16px;font-size:13px}
 .carousel{--n:1}
-.dfeat{grid-template-columns:1fr;gap:24px}.dimgs{margin:0 -16px}
+.dfeat{grid-template-columns:1fr;gap:24px}.jg{margin:0 -16px}
 .person{grid-template-columns:1fr;gap:0}.person img{width:100%;height:auto}.person h3{margin:-.55em 0 24px 12px;font-size:clamp(44px,15vw,80px)}.ptxt{gap:20px}
 section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;padding:20px 16px}
 }
-@media(max-width:480px){.nav ul li:nth-child(n+3){display:none}.dimgs{grid-template-columns:1fr}.strip .loc{display:none}}
+@media(max-width:480px){.nav ul li:nth-child(n+3){display:none}.strip .loc{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -147,12 +159,12 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
 
 <section id="contact" aria-label="Contact">
   <div class="strip">
-    <a href="mailto:studio@earthandspace.example">studio@earthandspace.example</a>
-    <a href="tel:+000000000000">+00 000 000 000</a>
-    <span class="loc">12 Studio Lane, City, Country</span>
+    <a href="mailto:earthandspace.a@gmail.com">earthandspace.a@gmail.com</a>
+    <a href="tel:+94777487761">+94 777 487 761  |  +94 112 081 570</a>
+    <span class="loc">209/1, Kirula Road, Colombo 00500, Sri Lanka</span> 
     <button class="mapbtn" id="mapBtn" aria-expanded="false" aria-controls="mapWrap">Show map</button>
   </div>
-  <div class="mapwrap" id="mapWrap"><div><div class="map"><iframe id="mapFrame" title="Studio location" data-src="https://www.google.com/maps?q=Colombo&output=embed"></iframe></div></div></div>
+  <div class="mapwrap" id="mapWrap"><div><div class="map"><iframe id="mapFrame" title="Studio location" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.968786344749!2d79.87517445791724!3d6.8943370278352125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25bb318566529%3A0xa50566b442a06a88!2sEarth%20%26%20Space%20Architects!5e0!3m2!1sen!2slk!4v1795941463160!5m2!1sen!2slk"></iframe></div></div></div>
 </section>
 
 <section id="portfolio">
@@ -173,6 +185,7 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
 </section>
 </main>
 
+<script src="manifest.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 // Placeholder imagery: generated SVG "photographs". Replace with real project photos.
@@ -281,6 +294,14 @@ const IMAGES={
 };
 // Project cover = first image of each project.
 // ====================================================================================
+// ===== Optimised images (generated by optimize.mjs -> manifest.js) =====
+const MF=window.MANIFEST,B=MF?MF.base:'';
+const L=g=>(MF&&MF.groups[g])||[];
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function pic(g,e,sizes,alt='',lazy=true){
+  const ss=e.ws.map(w=>`${B}${g}/${e.id}-${w}.avif ${w}w`).join(',');
+  return `<picture><source type="image/avif" srcset="${ss}" sizes="${sizes}"><img src="${B}${g}/${e.id}-${Math.min(1600,e.w)}.jpg" width="${e.w}" height="${e.h}" alt="${alt}" ${lazy?'loading="lazy"':''} decoding="async"></picture>`}
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.add('ok')},true);
 function pick(url,seed,hue){return url?url+'#'+seed+'-'+hue:artSvg(seed,hue)}
 document.addEventListener('error',e=>{const i=e.target;
   if(i.tagName==='IMG'&&!i.src.startsWith('data:')){const m=i.src.match(/#(\d+)-(\d+)$/);if(m)i.src=artSvg(+m[1],+m[2])}},true);
@@ -302,24 +323,19 @@ function artSvg(seed,hue){
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${g}</svg>`);
 }
 const projects=[
- {n:'Laterite House',t:'Residential',y:2025,l:'Hill country',a:'420 m²',h:28,d:'A family home cut into a hillside, built from rammed earth and local stone. Deep verandas keep the interior cool and frame the valley below.'},
- {n:'Salt Pavilion',t:'Cultural',y:2024,l:'Coastal reserve',a:'1,150 m²',h:200,d:'An open gallery and event space on a salt flat. A single folded roof plane shades the interior and collects rainwater.'},
- {n:'North Court Offices',t:'Commercial',y:2024,l:'City centre',a:'6,800 m²',h:215,d:'A courtyard workplace with timber floors and a cooled central void. Shared decks on every level replace the corridor.'},
- {n:'Hollow Library',t:'Cultural',y:2023,l:'University campus',a:'3,200 m²',h:35,d:'A reading house arranged around a tall light well. Study alcoves step down along its edge.'},
- {n:'Studio Ten',t:'Interiors',y:2025,l:'Warehouse district',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'},
- {n:'Terrace Row',t:'Residential',y:2023,l:'Old town',a:'1,900 m²',h:20,d:'Twelve narrow homes that share a stepped roof garden. Each has a private courtyard at its core.'},
- {n:'Meridian Hotel',t:'Commercial',y:2022,l:'Seafront',a:'9,400 m²',h:190,d:'A 60-room hotel with a stepped section so every room has a terrace. Screens of fired clay filter the afternoon sun.'},
- {n:'Quiet Room',t:'Interiors',y:2022,l:'Private clients',a:'85 m²',h:30,d:'A meditation and music room lined in lime plaster, with a skylight that tracks the sun across the day.'},
- {n:'Dune Chapel',t:'Cultural',y:2021,l:'Northern shore',a:'140 m²',h:40,d:'A small chapel of whitewashed masonry. One slot window lets a blade of light cross the floor at noon.'},
- {n:'Kiln Market',t:'Commercial',y:2021,l:'Riverside',a:'2,300 m²',h:15,d:'A covered market in brick and steel, open on all sides, with stalls on a flexible grid.'}
+ {s:'kalundawa-retreat-dambulla',n:'Kalundawa Retreat',t:'Residential',y:2018,l:'Dambulla',a:'420 m²',h:28,d:'Kalundewa Retreat in Dambulla is nestled within a 106-acre property with strong biodiversity, integrated water bodies and agricultural fields. Dambulla is in the center of Sri Lanka on the northern border of central hills and beginning of the dry zone, mostly affected by the Northeast Monsoon. The Design Intention was to minimize the impact on given environment and protect the natural beauty of the site, through the Design – during Construction –Running & Maintenance. Retreat was originally started more than a decade ago with a family chalet more as owner’s holiday home, which subsequently turned as hospitality venture. Over the years with environment sensitive approach maintained and public interest gathered demanded expansion of the function. The Design approach of Rebooting Existing Architecture was very subtle & sensitive to complement the existing character and environment whilst being robust in function. Most of the design principals of existing approach was maintained, such as lightly touched ground, undisturbed natural patterns, vegetation, and wildlife habitats were conserved. Less consumption, usage of renewable energy, organic farming within the site helps in creating awareness on sustainability. Light and elegant structures provide an experience of being one with nature. Spaces are designed in such a way that one can experience the seamless flow of nature with the cycle of time, both from the inside and out. Each location is treated sensitively without disturbing the existing landscape. Mix of materials - burned bricks, raw concrete, glass, and timber helped to achieve language & character that Kalundewa demanded. Two water chalets and chemical free-swimming pool was added in 2018 as the phase III of the project which was originally started back in 2007. Principal materials that REBOOT the Existing Character Local burnt bricks & Teak Timber – Design of each building is such, it has only one main wall which, is structural, functional, and architectural. We designed this wall as an un-plastered raw brick wall. Nature of local material & workmanship has helped in achieving the expected architectural character, which compliments the character of the place and function. Being a boutique hotel, this is an experiencing place where space is so significant to offer a memorable experience to the user. We have designed to experience the feel of the destination, climatic changes in the environment and weather patterns unique to the area. We wanted user to expose themselves, touch, and feel the changes in the environment, even the monsoon. Enjoy watching from enclosed inside, transitional verandah, or from completely open terrace or outside. Observe the beauty of the nature, drama of the monsoon. We want user to understand the destination during deferent time of the year, consider monsoon as appositive factor, rather than a negative factor that always try to keep away from the spaces and buildings. Monsoon comes and go spaces remains same, watch them carefully before, during and after. It is interesting to see how nature takes over the building, grow mature and adopt to climatic conditions, more than anything how user engaged and enjoy the seasonal changes including behavior of monsoon. On the other hand, though we have used lot of glass, we have made them all openable as user wish allowing enough cross ventilation. High volume internal spaces escape internal heat gain through narrow gaps on top, long extended overhangs and tree shades helps to keep away direct hit of sunlight on glass facades. We have used very minimum barrier between in & out, reinforcing the relationship from Inside to outside while strengthening harmonious relationship between man & nature.'},
+ {s:'residence-malabe',n:'Malabe Residence',t:'Cultural',y:2021,l:'Malabe',a:'120 m²',h:200,d:'A courtyard workplace with timber floors and a cooled central void. Shared decks on every level replace the corridor.'},
+ {s:'kurunduketiya-retreat-kalawana',n:'Kurunduketiya Retreat',t:'Commercial',y:2024,l:'Kalawana',a:'6,800 m²',h:215,d:'Kalawana is within the proximity of “Sinharaja” Rain Forest, which is considered as one of the world Heritage Sites of Sri Lanka. This Property got a large extent of land (about 120A) with varied contour formations, thick forest covers, lite forest covers, cinnamon plantations of about 60A. it has a very strong environment characteristics that leads to various opportunities for the users. Property is totally isolated from the main arteries & connectivity signals, only a 4-wheel drive could take you up and let you be away from people and be with the nature. This site is affected by both monsoons; however Southwest Monsoon is very active here than Northeast Monsoon. As a place of unique experience, spaces need to play vital role in providing unique spatial experience to the user. We have designed to experience the feel of the destination, climatic changes in the environment and weather patterns unique to the area. We wanted to simply create a spatial pavilion which allow user to expose themselves, touch, and feel get wet in the monsoon. Option of watching from enclosed inside, transitional verandah or from open terrace or outside. Observe the beauty of the nature, density of rain drops, frequency of flow, variation of ripples on water, calm rhythm of cascading water, noisy wild flow of fall, changing colour of water simply the drama of monsoon, on the other hand cycle of changes in the environment from rising sun to setting sun and beyond on dark to full moon. We want user to understand the destination during deferent time of the year, consider monsoon as appositive factor, rather than a negative factor that always try to keep away from the spaces and buildings. Monsoon comes and go spaces remains same, watch them carefully before, during and after. It is interesting to see how nature takes over the building, grow mature and adopt to climatic conditions, more than anything how user engaged and enjoy the seasonal changes including the monsoon. Building is a transparent canvas with minimum barrier between in & out, reinforcing the relationship from Inside to outside while strengthening harmonious relationship between man & nature. This is a simple and basic plan providing two rooms on either side with a common space in the middle, structure is elevated to accommodate the flow of the stream and existing patterns of movements underneath. Though we used the bottom as the entrance, we have treated the spaces in such away that does not disturb any existing movements. We used local stone, bamboo & timber from the locality while structural steel and aluminium glass doors are brough from Colombo to make the structure looks lite, simple & elegant. Thick stone walls provide a heavy & strong base to hold the lite and transparent structure on top. Two closable (3 side glasses) bedrooms on either side provide enough protection from bad weather when needed to be protected, other areas are designed to explore the drama of monsoon and any other conditions under the roof or outside. In the operation of the place, majority of the staff is village boys from the area, they were given a formal training to make them skill workers.  Thereby income generation opportunities are expanded to local families of the area in concern. We believe a success of this kind of projects needs community participation, - back to community and to develop network of social and financial implications which eventually uplift the lives of the people and their way of life.'},
+ {s:'proposed-residence-rathgama',n:'Proposed Residence in Rathgama',t:'Cultural',y:2023,l:'Rathgama',a:'3,200 m²',h:35,d:'A reading house arranged around a tall light well. Study alcoves step down along its edge.'},
+ {s:'proposed-residence-bangalore',n:'Proposed Residence in Bangalore',t:'Interiors',y:2025,l:'Bangalore',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'}
 ];
-projects.forEach((p,i)=>{p.id=i;p.imgs=[0,1,2,3,4].map(k=>pick(IMAGES.projects[i][k],i*10+k+1,p.h))});
+projects.forEach((p,i)=>{p.id=i;p.imgs=[0,1,2,3,4].map(k=>pick(IMAGES.projects[i][k],i*10+k+1,p.h));p.s=p.s||slug(p.n);p.m=L(p.s)});
 const $=s=>document.querySelector(s);
 
 // Home hero carousel
 const hero=$('#hero'),heroHues=[28,200,215,35,0,20,190,30,40,15];
-IMAGES.hero.forEach((u,i)=>{const d=document.createElement('div');d.className='slide'+(i?'':' on');
-  d.innerHTML=`<img alt="Project image ${i+1}" src="${pick(u,700+i,heroHues[i%10])}">`;hero.append(d)});
+(L('hero').length?L('hero'):IMAGES.hero).forEach((u,i)=>{const d=document.createElement('div');d.className='slide'+(i?'':' on');
+  d.innerHTML=u.id?pic('hero',u,'100vw','Project image '+(i+1),i>0):`<img alt="Project image ${i+1}" src="${pick(u,700+i,heroHues[i%10])}">`;hero.append(d)});
 const hs=[...hero.children],hc=$('#heroCount');let hi=0,hT;
 const setHero=n=>{hs[hi].classList.remove('on');hi=(n+hs.length)%hs.length;hs[hi].classList.add('on');hc.textContent=String(hi+1).padStart(2,'0')+' / '+hs.length};
 const hStart=()=>{clearInterval(hT);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)hT=setInterval(()=>{if(!document.hidden&&vis.home)setHero(hi+1)},4500)};
@@ -349,7 +365,7 @@ function build(t){
   grid.innerHTML='';grid.style.transition='none';grid.style.transform='none';
   projects.filter(p=>t==='All'||p.t===t).forEach(p=>{
     const c=document.createElement('button');c.className='card';c.dataset.t=p.t;c.dataset.id=p.id;
-    c.innerHTML=`<div class="ph"><img alt="${p.n}" src="${p.imgs[0]}"></div><h3>${p.n}</h3><div class="small">${p.t}, ${p.y}</div>`;
+    c.innerHTML=`<div class="ph lz" ${p.m.length?`style="background:url('${p.m[0].lqip}') center/cover"`:''}>${p.m.length?pic(p.s,p.m[0],'(max-width:860px) 100vw,33vw',p.n,false):`<img alt="${p.n}" src="${p.imgs[0]}">`}</div><h3>${p.n}</h3><div class="small">${p.t}, ${p.y}</div>`;
     c.onclick=()=>openProject(p.id,true);grid.append(c);
   });
   pCtrl.hidden=grid.children.length<=nVis();
@@ -368,11 +384,15 @@ mapBtn.onclick=()=>setMap(!mapWrap.classList.contains('open'));
 document.querySelector('.nav a[href="#contact"]').addEventListener('click',()=>setMap(true));
 function openProject(id,scroll){
   const p=projects[id];
+  const items=p.m.length?p.m:p.imgs.map(u=>({w:4,h:3,src:u,lqip:''}));
+  const one=(e,sz,eager)=>e.src?`<img src="${e.src}" alt="${p.n}">`:pic(p.s,e,sz,p.n,!eager);
+  lbList=items;lbG=p.s;
   inner.innerHTML=`<div class="dgrid">
    <div class="dhead"><h3>${p.n}</h3><button class="close" id="closeBtn">Close project</button></div>
    <dl class="dfacts"><div><dt>Type</dt><dd>${p.t}</dd></div><div><dt>Year</dt><dd>${p.y}</dd></div><div><dt>Location</dt><dd>${p.l}</dd></div><div><dt>Area</dt><dd>${p.a}</dd></div></dl>
-   <div class="dfeat"><img alt="${p.n}, image 1" src="${p.imgs[0]}"><p class="ddesc">${p.d}</p></div>
-   <div class="dimgs">${p.imgs.slice(1).map((s,i)=>`<img alt="${p.n}, image ${i+2}" src="${s}">`).join('')}</div></div>`;
+   <div class="dfeat"><div class="fi lz" data-k="0" style="aspect-ratio:${items[0].w}/${items[0].h};background-image:url('${items[0].lqip}')">${one(items[0],'(max-width:860px) 100vw,50vw',true)}</div><p class="ddesc" data-lenis-prevent tabindex="0">${p.d}</p></div>
+   <div class="jg">${items.slice(1).map((e,i)=>`<div class="gi lz" data-k="${i+1}" data-a="${e.w/e.h}" style="background-image:url('${e.lqip}')">${one(e,'50vw')}</div>`).join('')}</div></div>`;
+  layout();
   detail.classList.add('open');
   [...grid.children].forEach(c=>c.classList.toggle('sel',+c.dataset.id===id));
   $('#closeBtn').onclick=()=>{detail.classList.remove('open');[...grid.children].forEach(c=>c.classList.remove('sel'));goTo($('#filters'),-100)};
@@ -386,7 +406,7 @@ const team=[['Amara Perera','Principal architect','Founded the practice in 2008.
 ['Rohan Silva','Interiors lead','Designs interiors and furniture, and builds most of the studio’s models.',0]];
 const quotes=['“A building should feel like it grew there.”','“Start with the light, then draw the walls.”','“Every house is a conversation with its neighbours.”','“Make it by hand first.”'];
 const props=['Always on the desk: a 2B pencil','Always on the desk: a brass plumb bob','Always on the desk: a roll of tracing paper','Always on the desk: a bag of balsa offcuts'];
-$('#people').innerHTML=team.map((m,i)=>`<article class="person"><img alt="Portrait of ${m[0]}" src="${pick(IMAGES.team[i],500+i,m[3])}"><div class="ptxt"><span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${m[0].replace(' ','<br>')}</h3><div class="pbot"><p class="role">${m[1]}</p><blockquote>${quotes[i]}</blockquote><p>${m[2]}</p><p class="prop">${props[i]}</p></div></div></article>`).join('');
+$('#people').innerHTML=team.map((m,i)=>`<article class="person">${L('team')[i]?pic('team',L('team')[i],'(max-width:860px) 100vw,45vw','Portrait of '+m[0],i>0):`<img alt="Portrait of ${m[0]}" src="${pick(IMAGES.team[i],500+i,m[3])}">`}<div class="ptxt"><span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${m[0].replace(' ','<br>')}</h3><div class="pbot"><p class="role">${m[1]}</p><blockquote>${quotes[i]}</blockquote><p>${m[2]}</p><p class="prop">${props[i]}</p></div></div></article>`).join('');
 const tStep=slider($('#people'),0,()=>1);
 $('#tPrev').onclick=()=>tStep(-1);$('#tNext').onclick=()=>tStep(1);
 let tHov=false;$('.people').onmouseenter=()=>tHov=true;$('.people').onmouseleave=()=>tHov=false;
@@ -394,7 +414,8 @@ if(!calm)setInterval(()=>{if(!tHov&&!document.hidden&&vis.team)tStep(1)},6500);
 
 // Studio reel (team at work)
 const reel=$('#pile');
-IMAGES.studio.forEach((u,i)=>{const im=document.createElement('img');im.alt='';im.src=pick(u,900+i,projects[i%projects.length].h);reel.append(im)});
+(L('studio').length?L('studio'):IMAGES.studio).forEach((u,i)=>{const d=document.createElement('div');d.className='it lz';
+  d.innerHTML=u.id?pic('studio',u,'(max-width:860px) 50vw,20vw','',i>5):`<img alt="" src="${pick(u,900+i,projects[i%projects.length].h)}">`;reel.append(d)});
 const rStep=slider(reel,12,()=>innerWidth<=860?2:5);
 if(!calm)setInterval(()=>{if(!document.hidden&&vis.left)rStep(1)},2500);
 
@@ -419,6 +440,28 @@ const vio=new IntersectionObserver(es=>es.forEach(e=>vis[e.target.id]=e.isInters
 ['home','portfolio','team','left'].forEach(id=>vio.observe(document.getElementById(id)));
 document.querySelectorAll('img').forEach(i=>i.decoding='async');
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.tagName==='IMG'?[n]:n.querySelectorAll('img')).forEach(i=>i.decoding='async')}))).observe(document.body,{childList:true,subtree:true});
+
+// ===== Justified gallery (keeps every image's original shape) + lightbox =====
+function layout(){const box=inner.querySelector('.jg');if(!box)return;
+  const W=box.clientWidth,T=innerWidth<=860?170:330,gap=10;let row=[],sum=0;
+  const flush=last=>{if(!row.length)return;let h=(W-gap*(row.length-1))/sum;if(last&&h>T*1.25)h=T;
+    row.forEach(el=>{const w=Math.floor(+el.dataset.a*h);el.style.width=w+'px';el.style.height=h+'px';const so=el.querySelector('source');if(so)so.sizes=Math.ceil(w)+'px'});row=[];sum=0};
+  [...box.children].forEach(el=>{row.push(el);sum+=+el.dataset.a;if(sum*T+gap*(row.length-1)>=W)flush(false)});flush(true)}
+let lt;addEventListener('resize',()=>{clearTimeout(lt);lt=setTimeout(layout,150)});
+let lbList=[],lbG='',lbk=0;
+const lb=document.createElement('div');lb.id='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+lb.innerHTML='<button id="lbc" aria-label="Close">&times;</button><button id="lbp" aria-label="Previous">&larr;</button><button id="lbn" aria-label="Next">&rarr;</button><div id="lbi"></div><span id="lbt"></span>';
+document.body.append(lb);
+function lbShow(k){lbk=(k+lbList.length)%lbList.length;const e=lbList[lbk];
+  $('#lbi').innerHTML=e.src?`<img src="${e.src}" alt="">`:pic(lbG,e,'100vw','',false);$('#lbt').textContent=(lbk+1)+' / '+lbList.length}
+function lbOpen(k){lb.hidden=false;lenis&&lenis.stop();document.body.style.overflow='hidden';lbShow(k)}
+function lbClose(){lb.hidden=true;lenis&&lenis.start();document.body.style.overflow=''}
+$('#lbc').onclick=lbClose;$('#lbp').onclick=()=>lbShow(lbk-1);$('#lbn').onclick=()=>lbShow(lbk+1);
+lb.onclick=e=>{if(e.target===lb||e.target.id==='lbi')lbClose()};
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbShow(lbk+1);if(e.key==='ArrowLeft')lbShow(lbk-1)});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)lbShow(lbk+(d<0?1:-1))});
+inner.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)lbOpen(+g.dataset.k)});
 </script>
 </body>
 </html>
