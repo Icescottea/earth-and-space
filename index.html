@@ -83,7 +83,7 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .map iframe{width:100%;height:100%;border:0;display:block}
 .small{color:var(--grey);font-size:14px}
 /* portfolio */
-#portfolio{border-top:1px solid var(--ink);padding-top:72px}
+#portfolio{border-top:1px solid var(--ink);padding-top:72px; padding-bottom: 72px;}
 .phead,.thead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .phead{margin-bottom:32px}
 .ctrl{display:flex;gap:8px}.ctrl[hidden]{display:none}
@@ -119,25 +119,17 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .card.sel h3{text-decoration:underline;text-underline-offset:4px}
 .card[hidden]{display:none}
 /* team */
-#team{background:#000;color:#fff}
-#team .close{color:#fff;border-color:#fff}#team .close:hover{background:#fff;color:#000}
-.thead h2{margin-bottom:40px}
-.people{overflow:hidden}
-#people{display:flex}
-.person{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:auto minmax(0,640px);justify-content:center;gap:40px;align-items:stretch;isolation:isolate}
-.ptxt{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
-.idx{position:absolute;top:6px;right:0;font-size:13px;color:#999}
-.pbot{max-width:46ch}
-.person img{height:min(72vh,640px);width:auto;max-width:100%;aspect-ratio:3/4;object-fit:cover}
-.person h3{margin:0 0 0 -150px;position:relative;z-index:2;color:#fff;mix-blend-mode:difference;font-stretch:125%;font-weight:800;font-size:clamp(48px,8.5vw,128px);letter-spacing:-.04em;line-height:.88}
-.person .role{color:#999;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}
-.person blockquote{margin:0 0 24px;font-size:clamp(20px,2vw,28px);line-height:1.3;font-stretch:110%}
-.person p{font-size:15px;margin:0 0 12px;color:#ddd;max-width:46ch}
-.person .prop{color:#999;font-size:13px}
-#old-team{padding-top:32px}
-#old-team figure{margin:0}
-#old-team img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#eee}
-#old-team figcaption{padding-top:14px;font-size:14px;line-height:1.7;color:#333}
+#team{padding-top:24px}
+#team h2{margin-bottom:56px}
+.tm{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:56px;align-items:start}
+.tm img{display:block;width:100%;height:auto}
+.tm h3{font-stretch:125%;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1;letter-spacing:-.03em;margin:0 0 8px}
+.tm .role{color:var(--grey);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 24px}
+.tm p{margin:0 0 12px;font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:56ch}
+/* GROUP PHOTO SIZE (both group photos): change the 45% below (100% = full width, 50% = half the page width) */
+.grp{width:45%;margin:112px auto 0}
+.grp img{display:block;width:100%;height:auto}
+.gcap{margin:16px 0 0;font-size:14px;color:var(--grey);text-align:center}
 /* leftovers */
 #left{padding:112px 24px 0}
 .pile-unused{display:none}
@@ -150,7 +142,7 @@ footer{position:relative;z-index:2;background:#fff;display:flex;justify-content:
 .strip{padding:0 16px;gap:16px;font-size:13px}
 .carousel{--n:1}
 .dfeat{grid-template-columns:1fr;gap:24px}.jg{margin:0 -16px}
-.person{grid-template-columns:1fr;gap:0}.person img{width:100%;height:auto}.person h3{margin:-.55em 0 24px 12px;font-size:clamp(44px,15vw,80px)}.ptxt{gap:20px}
+.tm{grid-template-columns:1fr;gap:20px}.grp{width:100%}
 section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;padding:20px 16px}
 }
 @media(max-width:480px){.nav ul li:nth-child(n+3){display:none}.strip .loc{display:none}}
@@ -189,14 +181,24 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
 </section>
 
 <section id="team">
-  <div class="thead"><h2>Team</h2><div class="ctrl"><button class="close" id="tPrev">Previous</button><button class="close" id="tNext">Next</button></div></div>
-  <div class="people"><div id="people"></div></div>
-</section>
-
-<section id="old-team">
-  <figure>
-    <img src="old_group.jpg" alt="Former Earth and Space Architects team" loading="lazy">
-    <figcaption>Left to Right: Pasidu Kankanatha · Rukshan Payagala · Ravi Handagama · Sanath Liyanage · Ashan Sangeeth · Chinthaka Peris · Gamika Kodagoda · Nalin Liyanage</figcaption>
+  <h2>Team</h2>
+  <article class="tm">
+    <img src="sl.png" alt="Principal architect" loading="lazy" decoding="async">
+    <div>
+      <h3>Sanath Liyanage</h3>
+      <p class="role">Chartered Architect AIA (SL)</p>
+      <p>Founded the practice in 2005. Over 25 years of experience in the field of architecture, working in multidisciplinary Consultancy
+Services, locally and internationally in collaboration with several specialist teams from different
+disciplines</p>
+    </div>
+  </article>
+  <figure class="grp">
+    <img src="new_group.jpeg" alt="The team" loading="lazy" decoding="async">
+    <figcaption class="gcap">The team: Name One, Name Two, Name Three, Name Four.</figcaption><!-- EDIT: names -->
+  </figure>
+  <figure class="grp">
+    <img src="old_group.jpg" alt="The original team" loading="lazy" decoding="async">
+    <figcaption class="gcap">The original team: Name One, Name Two, Name Three, Name Four.</figcaption><!-- EDIT: names, or delete this whole figure -->
   </figure>
 </section>
 
@@ -292,7 +294,7 @@ const IMAGES={
   'images/c15.jpg'  // 15
  ],
  team:[
-  'images/t1.jpg', // Amara Perera
+  'sl.png', // Amara Perera
   'images/t2.jpg', // Daniel Weiss
   'images/t3.jpg', // Mei Tanaka
   'images/t4.jpg'  // Rohan Silva
@@ -348,7 +350,11 @@ const projects=[
  {s:'kurunduketiya-retreat-kalawana',n:'Kurunduketiya Retreat',t:'Commercial',y:2024,l:'Kalawana',a:'6,800 m²',h:215,d:'Kalawana is within the proximity of “Sinharaja” Rain Forest, which is considered as one of the world Heritage Sites of Sri Lanka. This Property got a large extent of land (about 120A) with varied contour formations, thick forest covers, lite forest covers, cinnamon plantations of about 60A. it has a very strong environment characteristics that leads to various opportunities for the users. Property is totally isolated from the main arteries & connectivity signals, only a 4-wheel drive could take you up and let you be away from people and be with the nature. This site is affected by both monsoons; however Southwest Monsoon is very active here than Northeast Monsoon. As a place of unique experience, spaces need to play vital role in providing unique spatial experience to the user. We have designed to experience the feel of the destination, climatic changes in the environment and weather patterns unique to the area. We wanted to simply create a spatial pavilion which allow user to expose themselves, touch, and feel get wet in the monsoon. Option of watching from enclosed inside, transitional verandah or from open terrace or outside. Observe the beauty of the nature, density of rain drops, frequency of flow, variation of ripples on water, calm rhythm of cascading water, noisy wild flow of fall, changing colour of water simply the drama of monsoon, on the other hand cycle of changes in the environment from rising sun to setting sun and beyond on dark to full moon. We want user to understand the destination during deferent time of the year, consider monsoon as appositive factor, rather than a negative factor that always try to keep away from the spaces and buildings. Monsoon comes and go spaces remains same, watch them carefully before, during and after. It is interesting to see how nature takes over the building, grow mature and adopt to climatic conditions, more than anything how user engaged and enjoy the seasonal changes including the monsoon. Building is a transparent canvas with minimum barrier between in & out, reinforcing the relationship from Inside to outside while strengthening harmonious relationship between man & nature. This is a simple and basic plan providing two rooms on either side with a common space in the middle, structure is elevated to accommodate the flow of the stream and existing patterns of movements underneath. Though we used the bottom as the entrance, we have treated the spaces in such away that does not disturb any existing movements. We used local stone, bamboo & timber from the locality while structural steel and aluminium glass doors are brough from Colombo to make the structure looks lite, simple & elegant. Thick stone walls provide a heavy & strong base to hold the lite and transparent structure on top. Two closable (3 side glasses) bedrooms on either side provide enough protection from bad weather when needed to be protected, other areas are designed to explore the drama of monsoon and any other conditions under the roof or outside. In the operation of the place, majority of the staff is village boys from the area, they were given a formal training to make them skill workers.  Thereby income generation opportunities are expanded to local families of the area in concern. We believe a success of this kind of projects needs community participation, - back to community and to develop network of social and financial implications which eventually uplift the lives of the people and their way of life. '},
  {s:'residence-malabe',n:'Malabe Residence',t:'Cultural',y:2021,l:'Malabe',a:'120 m²',h:200,d:'A courtyard workplace with timber floors and a cooled central void. Shared decks on every level replace the corridor.'},
  {s:'proposed-residence-rathgama',n:'Proposed Residence in Rathgama',t:'Cultural',y:2023,l:'Rathgama',a:'3,200 m²',h:35,d:'A reading house arranged around a tall light well. Study alcoves step down along its edge.'},
- {s:'proposed-residence-bangalore',n:'Proposed Residence in Bangalore',t:'Interiors',y:2025,l:'Bangalore',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'}
+ {s:'proposed-residence-bangalore',n:'Proposed Residence in Bangalore',t:'Interiors',y:2025,l:'Bangalore',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'},
+ {s:'kirulapone-avenue-residence',n:'Residence in Kirulapone',t:'Residential',y:2018,l:'Kirulapone',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'},
+ {s:'comilla-bungalow-gampaha',n:'Comilla Bungalow',t:'Interiors',y:2025,l:'Bangalore',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'},
+ {s:'dialog-future-center-colombo',n:'Dialog Future Center',t:'Commercial',y:2025,l:'Bangalore',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'},
+ {s:'formula-world-kandy',n:'Formula World Kandy',t:'Commercial',y:2025,l:'Bangalore',a:'260 m²',h:0,d:'A shell-and-core fit-out for a design practice, with exposed concrete, oak joinery and one long working table.'}
 ];
 projects.forEach((p,i)=>{p.id=i;p.imgs=[0,1,2,3,4].map(k=>pick(IMAGES.projects[i][k],i*10+k+1,p.h));p.s=p.s||slug(p.n);p.m=L(p.s)});
 const $=s=>document.querySelector(s);
@@ -426,18 +432,6 @@ function openProject(id,scroll){
   setTimeout(()=>goTo(filters),60);
 }
 
-// Team
-const team=[['Amara Perera','Principal architect','Founded the practice in 2008. Leads design on cultural and civic work.',20],
-['Daniel Weiss','Partner, technical','Oversees detailing and site delivery. Previously worked on timber and masonry restoration.',200],
-['Mei Tanaka','Senior architect','Runs residential projects from first sketch to handover.',30],
-['Rohan Silva','Interiors lead','Designs interiors and furniture, and builds most of the studio’s models.',0]];
-const quotes=['“A building should feel like it grew there.”','“Start with the light, then draw the walls.”','“Every house is a conversation with its neighbours.”','“Make it by hand first.”'];
-const props=['Always on the desk: a 2B pencil','Always on the desk: a brass plumb bob','Always on the desk: a roll of tracing paper','Always on the desk: a bag of balsa offcuts'];
-$('#people').innerHTML=team.map((m,i)=>`<article class="person">${L('team')[i]?pic('team',L('team')[i],'(max-width:860px) 100vw,45vw','Portrait of '+m[0],i>0):`<img alt="Portrait of ${m[0]}" src="${pick(IMAGES.team[i],500+i,m[3])}">`}<div class="ptxt"><span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${m[0].replace(' ','<br>')}</h3><div class="pbot"><p class="role">${m[1]}</p><blockquote>${quotes[i]}</blockquote><p>${m[2]}</p><p class="prop">${props[i]}</p></div></div></article>`).join('');
-const tStep=slider($('#people'),0,()=>1);
-$('#tPrev').onclick=()=>tStep(-1);$('#tNext').onclick=()=>tStep(1);
-let tHov=false;$('.people').onmouseenter=()=>tHov=true;$('.people').onmouseleave=()=>tHov=false;
-if(!calm)setInterval(()=>{if(!tHov&&!document.hidden&&vis.team)tStep(1)},6500);
 
 // Studio reel (team at work)
 const reel=$('#pile');
@@ -456,7 +450,7 @@ function goTo(el,off=0){lenis?lenis.scrollTo(el,{offset:off,duration:1.4}):el.sc
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   const t=document.querySelector(a.getAttribute('href'));if(t&&lenis){e.preventDefault();goTo(t)}}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
-[['#portfolio',['h2','.phead','.carousel']],['#team',['.thead','.people']],['#left',['.reel']]].forEach(([sec,list])=>{
+[['#portfolio',['h2','.phead','.carousel']],['#team',['h2','.tm','.grp']],['#left',['.reel']]].forEach(([sec,list])=>{
   list.forEach((q,i)=>{const el=document.querySelector(sec+' '+q);if(!el)return;
     el.classList.add('rv');el.style.setProperty('--d',(i*.12)+'s');io.observe(el)});
 });
