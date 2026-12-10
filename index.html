@@ -22,12 +22,12 @@ html.lenis,html.lenis body{height:auto}
 html.loading{overflow:hidden}
 #loader{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility 0s .7s;animation:loaderOut .01s 6s forwards}
 #loader.done{opacity:0;visibility:hidden}
-#loader img{width:clamp(88px,14vw,160px);height:auto;opacity:0;animation:logoIn .5s ease forwards,logoPulse 1s ease-in-out .15s 2}
+#loader img{width:clamp(288px,214vw,360px);height:auto;opacity:0;animation:logoIn .7s ease forwards,logoPulse 1s ease-in-out .15s 2}
 @keyframes logoIn{to{opacity:1}}
 @keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @keyframes loaderOut{to{opacity:0;visibility:hidden}}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{height:30px;width:auto}
+.brand img{height:55px;width:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-stretch:100%;line-height:1.5}
 a{color:inherit}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
