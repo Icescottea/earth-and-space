@@ -126,10 +126,23 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .tm h3{font-stretch:125%;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1;letter-spacing:-.03em;margin:0 0 8px}
 .tm .role{color:var(--grey);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 24px}
 .tm p{margin:0 0 12px;font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:56ch}
+.tmh {margin-top: 100px;}
 /* DESCRIPTION SCROLL LIMIT: max-height is in lines (24em = 15 lines). Change 24em to make it taller or shorter */
 .tmdesc{font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-height:24em;overflow-y:auto;padding-right:16px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 #e5e5e5}
 .tmdesc p{font-size:inherit;line-height:inherit}
 .tmdesc:focus-visible{outline-offset:6px}
+/* awards toggle */
+.tmmeta{margin:0 0 24px}
+.tmmeta .role{margin:0 0 10px}
+.tmlink{font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.tmlink:hover{opacity:.6}
+.tmpanes{display:grid}
+.tmpane{grid-area:1/1;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tmpane.off{opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .4s ease,transform .5s ease,visibility 0s .5s}
+.awards{list-style:none;margin:0;padding:0}
+.awards li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.awards li:last-child{border-bottom:1px solid var(--line)}
+.awards b{font-weight:700;font-variant-numeric:tabular-nums}
 /* GROUP PHOTO SIZE (both group photos): change the 45% below (100% = full width, 50% = half the page width) */
 .grp{width:45%;margin:112px auto 0}
 .grp img{display:block;width:100%;height:auto}
@@ -193,13 +206,30 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
   <h2>Team</h2>
   <article class="tm">
     <img src="sl.png" alt="Principal architect" loading="lazy" decoding="async">
-    <div>
+    <div class="tmh">
       <h3>Sanath Liyanage</h3>
-      <p class="role">Chartered Architect AIA (SL)</p>
-      <div class="tmdesc" data-lenis-prevent tabindex="0">
-        <p>Over 30 years of experience in the field of architecture, working with several reputed architects on various multidisciplinary projects, forced to set up my own architectural practice back in 2005.</p>
-        <p>“Earth & Space Architects” is an enthusiastic architectural practice, keen on sustainable and context-generated architecture. Taking it further, in the recent past our focus is more on research & experimentation with local indigenous materials & skills integrated with technology – under the theme “Back to Basics”. </p>
-        <p>We take pride in being an energetic and experienced team of professionals with a commitment to the highest standards of unique functional design, focusing on the specific needs of each project, site, and client with an ability to be responsive to the given environment. </p>
+      <div class="tmmeta">
+        <p class="role">Chartered Architect AIA (SL)</p>
+        <button class="tmlink" id="awardsBtn" aria-expanded="false" aria-controls="awardsPane">awards</button>
+      </div>
+      <div class="tmpanes">
+        <div class="tmpane tmdesc" id="aboutPane" data-lenis-prevent tabindex="0">
+          <p>Over 30 years of experience in the field of architecture, working with several reputed architects on various multidisciplinary projects, forced to set up my own architectural practice back in 2005.</p>
+          <p>“Earth & Space Architects” is an enthusiastic architectural practice, keen on sustainable and context-generated architecture. Taking it further, in the recent past our focus is more on research & experimentation with local indigenous materials & skills integrated with technology – under the theme “Back to Basics”. </p>
+          <p>We take pride in being an energetic and experienced team of professionals with a commitment to the highest standards of unique functional design, focusing on the specific needs of each project, site, and client with an ability to be responsive to the given environment. </p>
+        </div>
+        <div class="tmpane tmdesc off" id="awardsPane" data-lenis-prevent tabindex="0">
+          <ul class="awards">
+            <li><b>2009</b><span>Design Awards, Design Excellence Award under the category of “Building Personalized Housing” for Architect's Retreat at Pannipitiya.</span></li>
+            <li><b>2009</b><span>Design Awards, Design Merit Award under the category of “Product / Interiors (commercial Interior)” for Dialog Future World at Colombo 10</span></li>
+            <li><b>2010</b><span>Design Awards, Design Excellence Award under the category of Building (Commercial) for Collision Repair Centre at Kandy</span></li>
+            <li><b>2011</b><span>Design Awards, Design Excellence Award under the category of Building (Hotel & Tourism) for Kalundewa Retreat at Dambulla</span></li>
+            <li><b>2011</b><span>Short Listed for Geoffrey Bawa Award</span></li>
+            <li><b>2015</b><span>Worlds Boutique Hotel Awards, Asia's Best Relaxation Retreat. for Kalundewa Retreat at Dambulla</span></li>
+            <li><b></b><span>Tatler 101 Best hotels in the world For Kalundewa Retreat at Dambulla</span></li>
+            <li><b>2017</b><span>Asian  Continent Winner in the 'Luxury  Country House'  category at the prestigious World Luxury  Hotel Awards For Comilla Bungalow at Wathurugama</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </article>
@@ -448,6 +478,12 @@ function openProject(id,scroll){
   setTimeout(()=>goTo(filters),60);
 }
 
+// Awards toggle
+const aBtn=$('#awardsBtn'),aboutP=$('#aboutPane'),awardsP=$('#awardsPane');
+aBtn.onclick=()=>{const show=aBtn.getAttribute('aria-expanded')!=='true';
+  aBtn.setAttribute('aria-expanded',show);aBtn.textContent=show?'About':'Awards';
+  aboutP.classList.toggle('off',show);awardsP.classList.toggle('off',!show);
+  aboutP.scrollTop=0;awardsP.scrollTop=0};
 
 // pile reel (team at work)
 const reel=$('#pile');
