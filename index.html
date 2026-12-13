@@ -120,16 +120,24 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .card[hidden]{display:none}
 /* team */
 #team{padding-top:24px}
-#team h2{margin-bottom:56px}
-.tm{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:56px;align-items:start}
+#team h2{margin-bottom:0px}
+.tm{display:grid;grid-template-columns:minmax(0,570px) minmax(0,560px);justify-content:center;gap:56px;align-items:center}
 .tm img{display:block;width:100%;height:auto}
 .tm h3{font-stretch:125%;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1;letter-spacing:-.03em;margin:0 0 8px}
 .tm .role{color:var(--grey);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 24px}
 .tm p{margin:0 0 12px;font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:56ch}
+/* DESCRIPTION SCROLL LIMIT: max-height is in lines (24em = 15 lines). Change 24em to make it taller or shorter */
+.tmdesc{font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-height:24em;overflow-y:auto;padding-right:16px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 #e5e5e5}
+.tmdesc p{font-size:inherit;line-height:inherit}
+.tmdesc:focus-visible{outline-offset:6px}
 /* GROUP PHOTO SIZE (both group photos): change the 45% below (100% = full width, 50% = half the page width) */
 .grp{width:45%;margin:112px auto 0}
 .grp img{display:block;width:100%;height:auto}
 .gcap{margin:16px 0 0;font-size:14px;color:var(--grey);text-align:center}
+/* statement */
+#statement{text-align:center;padding:140px 24px 0}
+.stmt-title{font-stretch:125%;font-weight:800;font-size:clamp(44px,9vw,150px);line-height:.92;letter-spacing:-.04em;margin:0}
+.stmt-sub{font-stretch:110%;font-weight:500;font-size:clamp(22px,3.4vw,52px);line-height:1.1;letter-spacing:-.02em;margin:32px auto 0;max-width:22ch}
 /* leftovers */
 #left{padding:112px 24px 0}
 .pile-unused{display:none}
@@ -144,6 +152,7 @@ footer{position:relative;z-index:2;background:#fff;display:flex;justify-content:
 .dfeat{grid-template-columns:1fr;gap:24px}.jg{margin:0 -16px}
 .tm{grid-template-columns:1fr;gap:20px}.grp{width:100%}
 section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;padding:20px 16px}
+#statement{padding:96px 16px 0}
 }
 @media(max-width:480px){.nav ul li:nth-child(n+3){display:none}.strip .loc{display:none}}
 @media(prefers-reduced-motion:reduce){#loader img{animation:logoIn .3s forwards}*{transition:none!important;scroll-behavior:auto!important}}
@@ -187,9 +196,11 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
     <div>
       <h3>Sanath Liyanage</h3>
       <p class="role">Chartered Architect AIA (SL)</p>
-      <p>Founded the practice in 2005. Over 25 years of experience in the field of architecture, working in multidisciplinary Consultancy
-Services, locally and internationally in collaboration with several specialist teams from different
-disciplines</p>
+      <div class="tmdesc" data-lenis-prevent tabindex="0">
+        <p>Over 30 years of experience in the field of architecture, working with several reputed architects on various multidisciplinary projects, forced to set up my own architectural practice back in 2005.</p>
+        <p>“Earth & Space Architects” is an enthusiastic architectural practice, keen on sustainable and context-generated architecture. Taking it further, in the recent past our focus is more on research & experimentation with local indigenous materials & skills integrated with technology – under the theme “Back to Basics”. </p>
+        <p>We take pride in being an energetic and experienced team of professionals with a commitment to the highest standards of unique functional design, focusing on the specific needs of each project, site, and client with an ability to be responsive to the given environment. </p>
+      </div>
     </div>
   </article>
   <figure class="grp">
@@ -200,6 +211,11 @@ disciplines</p>
     <img src="old_group.jpg" alt="The original team" loading="lazy" decoding="async">
     <figcaption class="gcap">The original team: Name One, Name Two, Name Three, Name Four.</figcaption><!-- EDIT: names, or delete this whole figure -->
   </figure>
+</section>
+
+<section id="statement" aria-label="Our approach">
+  <h2 class="stmt-title">Grounded in earth.<br>Open to space.</h2>
+  <h3 class="stmt-sub">Contemporary buildings that grow out of their site and open to the sky.</h3>
 </section>
 
 <section id="left" style="padding-bottom:0">
@@ -433,10 +449,10 @@ function openProject(id,scroll){
 }
 
 
-// Studio reel (team at work)
+// pile reel (team at work)
 const reel=$('#pile');
-(L('studio').length?L('studio'):IMAGES.studio).forEach((u,i)=>{const d=document.createElement('div');d.className='it lz';
-  d.innerHTML=u.id?pic('studio',u,'(max-width:860px) 50vw,20vw','',i>5):`<img alt="" src="${pick(u,900+i,projects[i%projects.length].h)}">`;reel.append(d)});
+(L('pile').length?L('pile'):IMAGES.studio).forEach((u,i)=>{const d=document.createElement('div');d.className='it lz';
+  d.innerHTML=u.id?pic('pile',u,'(max-width:860px) 50vw,20vw','',i>5):`<img alt="" src="${pick(u,900+i,projects[i%projects.length].h)}">`;reel.append(d)});
 const rStep=slider(reel,12,()=>innerWidth<=860?2:5);
 if(!calm)setInterval(()=>{if(!document.hidden&&vis.left)rStep(1)},2500);
 
@@ -450,7 +466,7 @@ function goTo(el,off=0){lenis?lenis.scrollTo(el,{offset:off,duration:1.4}):el.sc
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   const t=document.querySelector(a.getAttribute('href'));if(t&&lenis){e.preventDefault();goTo(t)}}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
-[['#portfolio',['h2','.phead','.carousel']],['#team',['h2','.tm','.grp']],['#left',['.reel']]].forEach(([sec,list])=>{
+[['#portfolio',['h2','.phead','.carousel']],['#team',['h2','.tm','.grp']],['#statement',['h2','h3']],['#left',['.reel']]].forEach(([sec,list])=>{
   list.forEach((q,i)=>{const el=document.querySelector(sec+' '+q);if(!el)return;
     el.classList.add('rv');el.style.setProperty('--d',(i*.12)+'s');io.observe(el)});
 });
