@@ -135,9 +135,9 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .grp img{display:block;width:100%;height:auto}
 .gcap{margin:16px 0 0;font-size:14px;color:var(--grey);text-align:center}
 /* statement */
-#statement{text-align:center;padding:140px 24px 0}
-.stmt-title{font-stretch:125%;font-weight:800;font-size:clamp(44px,9vw,150px);line-height:.92;letter-spacing:-.04em;margin:0}
-.stmt-sub{font-stretch:110%;font-weight:500;font-size:clamp(22px,3.4vw,52px);line-height:1.1;letter-spacing:-.02em;margin:32px auto 0;max-width:22ch}
+#statement{padding:140px 24px 0}
+.stmt-title{font-stretch:125%;font-weight:800;font-size:min(100px,9vw);line-height:.92;letter-spacing:-.04em;margin:0;text-align: left;}
+.stmt-sub{font-stretch:110%;font-weight:500;font-size:clamp(22px,3.4vw,52px);line-height:1.1;letter-spacing:-.02em;margin:32px 0px 0 auto;max-width:22ch;text-align:right;}
 /* leftovers */
 #left{padding:112px 24px 0}
 .pile-unused{display:none}
@@ -152,7 +152,7 @@ footer{position:relative;z-index:2;background:#fff;display:flex;justify-content:
 .dfeat{grid-template-columns:1fr;gap:24px}.jg{margin:0 -16px}
 .tm{grid-template-columns:1fr;gap:20px}.grp{width:100%}
 section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;padding:20px 16px}
-#statement{padding:96px 16px 0}
+#statement{padding:96px 16px 0} .stmt-sub{margin-right:-16px}
 }
 @media(max-width:480px){.nav ul li:nth-child(n+3){display:none}.strip .loc{display:none}}
 @media(prefers-reduced-motion:reduce){#loader img{animation:logoIn .3s forwards}*{transition:none!important;scroll-behavior:auto!important}}
@@ -205,11 +205,11 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
   </article>
   <figure class="grp">
     <img src="new_group.jpeg" alt="The team" loading="lazy" decoding="async">
-    <figcaption class="gcap">The team: Name One, Name Two, Name Three, Name Four.</figcaption><!-- EDIT: names -->
+    <figcaption class="gcap">The team (left to right): Keshan Perera, Sanath Liyanage, Chinthaka Peris, Yasuri Rathnaweera, Sanuthmi, Gihan Malshan, Shahana, Logapawan Jayasekara</figcaption><!-- EDIT: names -->
   </figure>
   <figure class="grp">
     <img src="old_group.jpg" alt="The original team" loading="lazy" decoding="async">
-    <figcaption class="gcap">The original team: Name One, Name Two, Name Three, Name Four.</figcaption><!-- EDIT: names, or delete this whole figure -->
+    <figcaption class="gcap">The original team (left to right): Pasidu Kankanatha, Rukshan Payagala, Ravi Handagama, Sanath Liyanage, Ashan Sangeeth , Chinthaka Peris, Gamika Kodagoda, Nalin Liyanage</figcaption><!-- EDIT: names, or delete this whole figure -->
   </figure>
 </section>
 
