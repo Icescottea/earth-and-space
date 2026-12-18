@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Earth and Space Architects</title>
+<title>earth and space architects</title>
 <link rel="icon" href="logo.png" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>document.documentElement.classList.add('loading')</script>
+<script>try{document.documentElement.classList.add(sessionStorage.getItem('loaded')?'skip':'loading')}catch(e){document.documentElement.classList.add('loading')}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
 <style>
-:root{--ink:#000;--paper:#fff;--grey:#8a8a8a;--line:#d9d9d9;color-scheme:light;
+:root{--ink:#000;--paper:#fff;--soft:#f2f2f0;--grey:#707070;--line:#d9d9d9;--t1:clamp(40px,5.5vw,76px);--t2:clamp(26px,3.2vw,44px);color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
-.rv{opacity:0;transform:translateY(56px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 *,*::before,*::after{box-sizing:inherit}
 html.loading{overflow:hidden}
 #loader{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility 0s .7s;animation:loaderOut .01s 6s forwards}
 #loader.done{opacity:0;visibility:hidden}
-#loader img{width:clamp(288px,214vw,360px);height:auto;opacity:0;animation:logoIn .7s ease forwards,logoPulse 1s ease-in-out .15s 2}
+html.skip #loader{display:none}
+#loader img{width:clamp(288px,214vw,360px);height:auto;opacity:0;animation:logoIn .7s ease forwards,logoPulse 1.2s ease-in-out .15s 1}
 @keyframes logoIn{to{opacity:1}}
 @keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @keyframes loaderOut{to{opacity:0;visibility:hidden}}
@@ -32,12 +33,15 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Archivo','He
 a{color:inherit}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 img{display:block;max-width:100%}
-.nav{height:56px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;border-bottom:1px solid var(--ink)}
+.nav{height:56px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:#fff}
 .nav b{font-stretch:125%;font-weight:700;letter-spacing:-.01em;font-size:15px}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:14px}
 .nav a{text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav ul a{color:var(--grey);transition:color .3s}
+.nav ul a:hover,.nav ul a.on{color:var(--ink)}
+.nav ul a.on{text-decoration:underline;text-underline-offset:6px}
 /* home */
-#home{height:calc(100vh - 112px);min-height:520px;background:#fff;padding:0;position:relative}
+#home{height:calc(100vh - 56px);min-height:520px;background:#fff;padding:0;position:relative}
 .mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:10px;padding:10px;background:#fff}
 .tile{position:relative;overflow:hidden;background:#222;cursor:pointer;border:0;padding:0;color:#fff;text-align:left}
 .tile:nth-child(1){grid-area:1/1/3/3}.tile:nth-child(2){grid-area:1/3/2/5}.tile:nth-child(3){grid-area:1/5/3/7}
@@ -50,9 +54,9 @@ img{display:block;max-width:100%}
 .tile:hover span,.tile:focus-visible span{transform:none}
 .hero-title{position:absolute;left:24px;bottom:24px;z-index:5;color:#fff;font-stretch:125%;font-weight:800;font-size:clamp(28px,5vw,72px);line-height:.95;letter-spacing:-.03em;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.45);pointer-events:none}
 .hero{position:absolute;inset:0;background:#000;overflow:hidden}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 0s 1.6s}
 .slide.on{opacity:1;visibility:visible;transition-delay:0s}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 7s linear}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 10s linear}
 .slide.on img{transform:scale(1)}
 .reel{--m:5;overflow:hidden;margin-bottom:56px}
 .rt{display:flex;gap:12px}
@@ -68,8 +72,15 @@ picture{display:contents}
 #lbc{top:16px;right:16px}#lbp{left:16px;top:50%}#lbn{right:16px;top:50%}
 #lbt{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px}
 /* sections */
-section{padding:112px 24px}
-h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spacing:-.03em;line-height:1;margin:0 0 48px}
+section{padding:112px 24px;scroll-margin-top:56px}
+.sh{display:flex;align-items:center;gap:16px;margin:0 0 28px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.sn{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.sr{flex:1;height:1px;background:currentColor;opacity:.3}
+.cwrap{padding:96px 24px 40px}
+#contact .sh,#contact .sn{color:#fff}
+#contact .sd{color:#aaa}
+#contact h2{margin:0}
+h2{font-stretch:125%;font-weight:800;font-size:var(--t1);letter-spacing:-.03em;line-height:1;margin:0 0 48px}
 /* contact */
 #contact{padding:0;background:#000;color:#fff}
 .strip{height:56px;display:flex;align-items:center;gap:32px;padding:0 24px;font-size:14px}
@@ -83,27 +94,33 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .map iframe{width:100%;height:100%;border:0;display:block}
 .small{color:var(--grey);font-size:14px}
 /* portfolio */
-#portfolio{border-top:1px solid var(--ink);padding-top:72px; padding-bottom: 72px;}
+#portfolio{padding-top:96px;padding-bottom:128px}
 .phead,.thead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.phead{margin-bottom:32px}
+.phead{align-items:flex-end;margin-bottom:40px}
+.phead h2{margin:0}
 .ctrl{display:flex;gap:8px}.ctrl[hidden]{display:none}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{font:inherit;font-size:14px;background:none;border:1px solid var(--ink);padding:6px 16px;border-radius:99px;cursor:pointer}
-.filters button:hover{background:#eee}
-.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.filters button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--grey);padding:6px 16px;border-radius:99px;cursor:pointer;transition:color .2s,border-color .2s}
+.filters button:hover{border-color:var(--ink);color:var(--ink);background:none}
+.ctrl .close{border-color:var(--line);color:var(--grey)}
+.ctrl .close:hover{border-color:var(--ink);color:var(--ink);background:none}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1)}
 .detail.open{grid-template-rows:1fr;margin:40px 0 56px}
 .detail>div{overflow:hidden;min-height:0}
 .dgrid{padding:32px 0 8px;border-top:1px solid var(--ink)}
 .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
-.dhead h3{font-stretch:125%;font-weight:800;font-size:clamp(36px,6vw,88px);line-height:.95;letter-spacing:-.03em;margin:0}
+.dhead h3{font-stretch:125%;font-weight:800;font-size:var(--t2);line-height:1;letter-spacing:-.03em;margin:0}
 .dfacts{display:flex;flex-wrap:wrap;gap:12px 48px;margin:0 0 40px;font-size:14px}
 .dfacts dt{color:var(--grey);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-.dfacts dd{margin:0}
-.dfeat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:40px}
-.fi{cursor:zoom-in;background-size:cover}.fi img{width:100%;height:auto;display:block}
-.ddesc{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-height:24em;overflow-y:auto;padding-right:16px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 #e5e5e5}
+.dfacts dd{margin:2px 0 0;font-size:15px;font-weight:600}
+.dfeat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch;margin-bottom:40px}
+.fi{cursor:zoom-in;align-self:start}
+.fi img{width:100%;height:auto;display:block}
+.dtext{position:relative;min-height:14em}
+.ddesc{position:absolute;inset:0;margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.6;overflow-y:auto;padding-right:16px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 #e5e5e5}
 .ddesc:focus-visible{outline-offset:6px}
+.ddesc,.tmdesc{color:#333}
 .close{font:inherit;font-size:14px;background:none;border:1px solid var(--ink);padding:6px 16px;border-radius:99px;cursor:pointer}
 .close:hover{background:var(--ink);color:#fff}
 .jg{display:flex;flex-wrap:wrap;gap:10px;margin:0 -24px}
@@ -115,15 +132,16 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .card .ph{aspect-ratio:4/3;overflow:hidden;background:#eee}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover img,.card:focus-visible img{transform:scale(1.05)}
-.card h3{font-size:17px;font-weight:600;margin:10px 0 0}
+.card h3{font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.01em;margin:14px 0 6px}
 .card.sel h3{text-decoration:underline;text-underline-offset:4px}
 .card[hidden]{display:none}
+.meta{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
 /* team */
-#team{padding-top:24px}
+#team{background:var(--soft);padding-top:140px;padding-bottom:140px}
 #team h2{margin-bottom:0px}
 .tm{display:grid;grid-template-columns:minmax(0,570px) minmax(0,560px);justify-content:center;gap:56px;align-items:center}
-.tm img{display:block;width:100%;height:auto}
-.tm h3{font-stretch:125%;font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1;letter-spacing:-.03em;margin:0 0 8px}
+.tm img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.tm h3{font-stretch:125%;font-weight:800;font-size:var(--t2);line-height:1;letter-spacing:-.03em;margin:0 0 8px}
 .tm .role{color:var(--grey);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 24px}
 .tm p{margin:0 0 12px;font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:56ch}
 .tmh {margin-top: 100px;}
@@ -140,34 +158,58 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(32px,5vw,64px);letter-spaci
 .tmpane{grid-area:1/1;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .tmpane.off{opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .4s ease,transform .5s ease,visibility 0s .5s}
 .awards{list-style:none;margin:0;padding:0}
-.awards li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
-.awards li:last-child{border-bottom:1px solid var(--line)}
-.awards b{font-weight:700;font-variant-numeric:tabular-nums}
+.awards[hidden]{display:none}
+.awards li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:14px 0;border-top:1px solid #cfcfcf}
+.awards .y{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.awards .at{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.awards .ap{display:block;margin-top:3px;font-size:14px}
+.awards .ad{display:block;margin-top:2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.awmore{display:block;width:100%;text-align:left;padding:14px 0 0;border-top:1px solid #cfcfcf}
+/* profile layers */
+.tm .lead{font-stretch:110%;font-weight:600;font-size:clamp(20px,2vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 20px;max-width:none}
+.facts3{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid #cfcfcf;border-bottom:1px solid #cfcfcf}
+.facts3 li{padding:14px 0}
+.facts3 b{display:block;font-size:clamp(20px,2vw,28px);font-weight:800;font-stretch:115%;line-height:1;letter-spacing:-.02em}
+.facts3 span{display:block;margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.tabs{display:flex;gap:28px;margin:0 0 22px;border-bottom:1px solid #cfcfcf}
+.tabs button{font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;padding:0 0 10px;margin-bottom:-1px;color:var(--grey);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tm .role{margin:0 0 20px}
 /* GROUP PHOTO SIZE (both group photos): change the 45% below (100% = full width, 50% = half the page width) */
 .grp{width:45%;margin:112px auto 0}
 .grp img{display:block;width:100%;height:auto}
 .gcap{margin:16px 0 0;font-size:14px;color:var(--grey);text-align:center}
+.gcap b{color:var(--ink);font-weight:700}
+.bridge{max-width:46ch;margin:72px auto 0;text-align:center;font-size:clamp(18px,1.6vw,22px);line-height:1.4;font-stretch:105%}
+.grp.past{margin-top:72px}
+.grp.past img{filter:grayscale(1) contrast(1.05)}
+.grp .sh{margin-bottom:20px}
 /* statement */
-#statement{padding:140px 24px 0}
+#statement{padding:140px 24px}
 .stmt-title{font-stretch:125%;font-weight:800;font-size:min(100px,9vw);line-height:.92;letter-spacing:-.04em;margin:0;text-align: left;}
-.stmt-sub{font-stretch:110%;font-weight:500;font-size:clamp(22px,3.4vw,52px);line-height:1.1;letter-spacing:-.02em;margin:32px 0px 0 auto;max-width:22ch;text-align:right;}
+.stmt-sub{font-stretch:110%;font-weight:500;font-size:clamp(20px,2.4vw,34px);line-height:1.2;letter-spacing:-.02em;margin:32px 0px 0 auto;max-width:26ch;text-align:right}
 /* leftovers */
 #left{padding:112px 24px 0}
 .pile-unused{display:none}
 
 
-footer{position:relative;z-index:2;background:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--ink);padding:20px 24px;font-size:13px;margin:0 -24px}
+footer{position:relative;z-index:2;background:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--ink);padding:20px 24px;font-size:13px;}
 @media(max-width:860px){
 .nav ul{gap:14px;font-size:13px}.nav b{font-size:13px}.brand img{height:24px}
 #home{height:70vh;min-height:360px}.reel{--m:2}
 .strip{padding:0 16px;gap:16px;font-size:13px}
 .carousel{--n:1}
+#team{padding-top:88px;padding-bottom:88px}
+.cwrap{padding:72px 16px 32px}
+.bridge{margin-top:56px}.grp.past{margin-top:56px}
 .dfeat{grid-template-columns:1fr;gap:24px}.jg{margin:0 -16px}
+.dtext{position:static;min-height:0}.ddesc{position:static;max-height:24em}
 .tm{grid-template-columns:1fr;gap:20px}.grp{width:100%}
-section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;padding:20px 16px}
-#statement{padding:96px 16px 0} .stmt-sub{margin-right:-16px}
+section{padding:80px 16px}#left{padding:80px 16px 0}footer{padding:20px 16px}
+#statement{padding:96px 16px} .stmt-sub{margin-right:-16px}
 }
-@media(max-width:480px){.nav ul li:nth-child(n+3){display:none}.strip .loc{display:none}}
+@media(max-width:480px){.nav b{display:none}.strip .loc{display:none}.facts3 span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#loader img{animation:logoIn .3s forwards}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -175,17 +217,104 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
 <div id="loader" aria-hidden="true"><img src="logo.png" alt=""></div>
 
 <header class="nav">
-  <a class="brand" href="#home"><img src="logo.png" alt="" width="30" height="30"><b>Earth and Space Architects</b></a>
-  <ul><li><a href="#contact">Contact</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#team">Team</a></li></ul>
+  <a class="brand" href="#home"><img src="logo.png" alt="" width="30" height="30"><b>earth and space architects</b></a>
+  <ul><li><a href="#portfolio">Portfolio</a></li><li><a href="#team">Studio</a></li><li><a href="#contact">Contact</a></li></ul>
 </header>
 
 <main>
 <section id="home" aria-label="Selected projects">
   <div class="hero" id="hero"></div>
-  <h1 class="hero-title">Earth and Space<br>Architects</h1>
+  <h1 class="hero-title">earth and space<br>architects</h1>
+</section>
+
+<section id="statement" aria-label="Our approach">
+  <h2 class="stmt-title">Grounded in earth.<br>Open to space.</h2>
+  <h3 class="stmt-sub">Contemporary buildings that grow out of their site and open to the sky.</h3>
+</section>
+
+<section id="portfolio">
+  <div class="sh"><span class="sn">01</span><span class="sr"></span><span class="sd">Selected work</span></div>
+  <div class="phead">
+    <h2>Portfolio</h2>
+    <div id="filters"></div>
+    <div class="ctrl" id="pCtrl"><button class="close" id="pPrev">Previous</button><button class="close" id="pNext">Next</button></div>
+  </div>
+  <div class="carousel" id="carousel"><div class="track" id="grid"></div></div>
+  <div class="detail" id="detail" aria-live="polite"><div id="detailInner"></div></div>
+</section>
+
+<section id="team">
+  <div class="sh"><span class="sn">02</span><span class="sr"></span><span class="sd">The people</span></div>
+  <h2>Studio</h2>
+  <article class="tm">
+    <img src="sl.png" alt="Principal architect" loading="lazy" decoding="async">
+    <div class="tmh">
+      <h3>Sanath Liyanage</h3>
+      <p class="role">Chartered Architect AIA (SL)</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabAbout" aria-selected="true" aria-controls="aboutPane">About</button>
+        <button role="tab" id="tabAwards" aria-selected="false" aria-controls="awardsPane">Awards</button>
+      </div>
+      <div class="tmpanes">
+        <div class="tmpane tmdesc" id="aboutPane" role="tabpanel" data-lenis-prevent tabindex="0">
+          <p class="lead">Back to Basics.</p>
+          <ul class="facts3">
+            <li><b>30+</b><span>Years in practice</span></li>
+            <li><b>2005</b><span>Own practice since</span></li>
+            <li><b>Sustainable</b><span>Context-led design</span></li>
+          </ul>
+          <div id="aboutShort">
+            <p>Earth &amp; Space Architects is an enthusiastic practice, keen on sustainable and context-generated architecture. Our recent focus is research and experimentation with local indigenous materials and skills, integrated with technology.</p>
+          </div>
+          <div id="aboutFull" hidden>
+            <p>Over 30 years of experience in the field of architecture, working with several reputed architects on various multidisciplinary projects, decided to set up my own architectural practice back in 2005.</p>
+            <p>“Earth &amp; Space Architects” is an enthusiastic architectural practice, keen on sustainable and context-generated architecture. Taking it further, in the recent past our focus is more on research &amp; experimentation with local indigenous materials &amp; skills integrated with technology – under the theme “Back to Basics”.</p>
+            <p>We take pride in being an energetic and experienced team of professionals with a commitment to the highest standards of unique functional design, focusing on the specific needs of each project, site, and client with an ability to be responsive to the given environment.</p>
+          </div>
+          <button class="tmlink" id="moreBtn" aria-expanded="false">Read more</button>
+        </div>
+        <div class="tmpane tmdesc off" id="awardsPane" data-lenis-prevent tabindex="0">
+          <ul class="awards">
+            <li><b class="y">2009</b><div><span class="at">Design Excellence Award</span><span class="ap">Architect’s Retreat, Pannipitiya</span><span class="ad">Design Awards · Building (Personalized Housing)</span></div></li>
+            <li><b class="y">2010</b><div><span class="at">Design Excellence Award</span><span class="ap">Collision Repair Centre, Kandy</span><span class="ad">Design Awards · Building (Commercial)</span></div></li>
+            <li><b class="y">2015</b><div><span class="at">World Boutique Hotel Awards</span><span class="ap">Kalundewa Retreat, Dambulla</span><span class="ad">Asia’s Best Relaxation Retreat</span></div></li>
+            <li><b class="y">2017</b><div><span class="at">Asian Continent Winner</span><span class="ap">Comilla Bungalow, Wathurugama</span><span class="ad">World Luxury Hotel Awards · Luxury Country House</span></div></li>
+          </ul>
+          <ul class="awards" id="awardsMore" hidden>
+            <li><b class="y">2009</b><div><span class="at">Design Merit Award</span><span class="ap">Dialog Future World, Colombo 10</span><span class="ad">Design Awards · Product / Interiors (Commercial Interior)</span></div></li>
+            <li><b class="y">2011</b><div><span class="at">Design Excellence Award</span><span class="ap">Kalundewa Retreat, Dambulla</span><span class="ad">Design Awards · Building (Hotel &amp; Tourism)</span></div></li>
+            <li><b class="y">2011</b><div><span class="at">Shortlisted, Geoffrey Bawa Award</span></div></li>
+            <li><b class="y">2012</b><div><span class="at">Tatler 101 Best Hotels in the World</span><span class="ap">Kalundewa Retreat, Dambulla</span></div></li>
+          </ul>
+          <button class="tmlink awmore" id="awardsAll" aria-expanded="false">View all 8 awards</button>
+        </div>
+      </div>
+    </div>
+  </article>
+  <figure class="grp">
+      <div class="sh"><span class="sn">Today</span><span class="sr"></span><span class="sd">The team</span></div>
+      <img src="new_group.jpeg" alt="The current team" loading="lazy" decoding="async">
+      <figcaption class="gcap">Left to right: Keshan Perera, <b>Sanath Liyanage</b>, <b>Chinthaka Peris</b>, Yasuri Rathnaweera, Sanuthmi, Gihan Malshan, Shahana, Jeysiri Logapawan</figcaption>
+    </figure>
+
+    <p class="bridge"><b>Sanath</b> and <b>Chinthaka</b> have been with the practice since the beginning.</p>
+
+    <figure class="grp past">
+      <div class="sh"><span class="sn">2005</span><span class="sr"></span><span class="sd">Where it began</span></div>
+      <img src="old_group.jpg" alt="The original team, 2005" loading="lazy" decoding="async">
+      <figcaption class="gcap">Left to right: Pasidu Kankanatha, Rukshan Payagala, Ravi Handagama, <b>Sanath Liyanage</b>, Ashan Sangeeth, <b>Chinthaka Peris</b>, Gamika Kodagoda, Nalin Liyanage</figcaption>
+    </figure>
+</section>
+
+<section id="left" style="padding-bottom:0">
+  <div class="reel" aria-label="The team at work"><div class="rt" id="pile"></div></div>
 </section>
 
 <section id="contact" aria-label="Contact">
+  <div class="cwrap">
+    <div class="sh"><span class="sn">03</span><span class="sr"></span><span class="sd">Get in touch</span></div>
+    <h2>Contact</h2>
+  </div>
   <div class="strip">
     <span class="loc">earthandspace.a@gmail.com</span>
     <span class="loc">+94 77 748 7761 | +94 11 208 1570</span>
@@ -195,64 +324,9 @@ section{padding:80px 16px}#left{padding:80px 16px 0}footer{margin:0 -16px;paddin
   <div class="mapwrap" id="mapWrap"><div><div class="map"><iframe id="mapFrame" title="Studio location" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.9764427144682!2d79.872427875886!3d6.893421018752329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25bb318566529%3A0xa50566b442a06a88!2sEarth%20%26%20Space%20Architects!5e0!3m2!1sen!2slk!4v1796659865385!5m2!1sen!2slk" width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
 </section>
 
-<section id="portfolio">
-  <h2>Portfolio</h2>
-  <div class="phead"><div class="filters" id="filters" role="group" aria-label="Filter projects"></div><div class="ctrl" id="pCtrl"><button class="close" id="pPrev">Previous</button><button class="close" id="pNext">Next</button></div></div>
-  <div class="carousel" id="carousel"><div class="track" id="grid"></div></div>
-  <div class="detail" id="detail" aria-live="polite"><div id="detailInner"></div></div>
-</section>
-
-<section id="team">
-  <h2>Team</h2>
-  <article class="tm">
-    <img src="sl.png" alt="Principal architect" loading="lazy" decoding="async">
-    <div class="tmh">
-      <h3>Sanath Liyanage</h3>
-      <div class="tmmeta">
-        <p class="role">Chartered Architect AIA (SL)</p>
-        <button class="tmlink" id="awardsBtn" aria-expanded="false" aria-controls="awardsPane">awards</button>
-      </div>
-      <div class="tmpanes">
-        <div class="tmpane tmdesc" id="aboutPane" data-lenis-prevent tabindex="0">
-          <p>Over 30 years of experience in the field of architecture, working with several reputed architects on various multidisciplinary projects, forced to set up my own architectural practice back in 2005.</p>
-          <p>“Earth & Space Architects” is an enthusiastic architectural practice, keen on sustainable and context-generated architecture. Taking it further, in the recent past our focus is more on research & experimentation with local indigenous materials & skills integrated with technology – under the theme “Back to Basics”. </p>
-          <p>We take pride in being an energetic and experienced team of professionals with a commitment to the highest standards of unique functional design, focusing on the specific needs of each project, site, and client with an ability to be responsive to the given environment. </p>
-        </div>
-        <div class="tmpane tmdesc off" id="awardsPane" data-lenis-prevent tabindex="0">
-          <ul class="awards">
-            <li><b>2009</b><span>Design Awards, Design Excellence Award under the category of “Building Personalized Housing” for Architect's Retreat at Pannipitiya.</span></li>
-            <li><b>2009</b><span>Design Awards, Design Merit Award under the category of “Product / Interiors (commercial Interior)” for Dialog Future World at Colombo 10</span></li>
-            <li><b>2010</b><span>Design Awards, Design Excellence Award under the category of Building (Commercial) for Collision Repair Centre at Kandy</span></li>
-            <li><b>2011</b><span>Design Awards, Design Excellence Award under the category of Building (Hotel & Tourism) for Kalundewa Retreat at Dambulla</span></li>
-            <li><b>2011</b><span>Short Listed for Geoffrey Bawa Award</span></li>
-            <li><b>2015</b><span>Worlds Boutique Hotel Awards, Asia's Best Relaxation Retreat. for Kalundewa Retreat at Dambulla</span></li>
-            <li><b></b><span>Tatler 101 Best hotels in the world For Kalundewa Retreat at Dambulla</span></li>
-            <li><b>2017</b><span>Asian  Continent Winner in the 'Luxury  Country House'  category at the prestigious World Luxury  Hotel Awards For Comilla Bungalow at Wathurugama</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </article>
-  <figure class="grp">
-    <img src="new_group.jpeg" alt="The team" loading="lazy" decoding="async">
-    <figcaption class="gcap">The team (left to right): Keshan Perera, Sanath Liyanage, Chinthaka Peris, Yasuri Rathnaweera, Sanuthmi, Gihan Malshan, Shahana, Logapawan Jayasekara</figcaption><!-- EDIT: names -->
-  </figure>
-  <figure class="grp">
-    <img src="old_group.jpg" alt="The original team" loading="lazy" decoding="async">
-    <figcaption class="gcap">The original team (left to right): Pasidu Kankanatha, Rukshan Payagala, Ravi Handagama, Sanath Liyanage, Ashan Sangeeth , Chinthaka Peris, Gamika Kodagoda, Nalin Liyanage</figcaption><!-- EDIT: names, or delete this whole figure -->
-  </figure>
-</section>
-
-<section id="statement" aria-label="Our approach">
-  <h2 class="stmt-title">Grounded in earth.<br>Open to space.</h2>
-  <h3 class="stmt-sub">Contemporary buildings that grow out of their site and open to the sky.</h3>
-</section>
-
-<section id="left" style="padding-bottom:0">
-  <div class="reel" aria-label="The team at work"><div class="rt" id="pile"></div></div>
-  <footer><span>© 2027 Earth and Space Architects</span><span>earthandspace.a@gmail.com</span><span><a href="#home">Back to top</a></span></footer>
-</section>
 </main>
+
+<footer><span>© 2027 earth and space architects</span><span>earthandspace.a@gmail.com</span><span><a href="#home">Back to top</a></span></footer>
 
 <script src="manifest.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -419,17 +493,10 @@ const hs=picks.map((x,i)=>{const d=document.createElement('div');d.className='sl
 const fill=i=>{i=(i+hs.length)%hs.length;const d=hs[i],x=picks[i];if(!d.firstChild)d.innerHTML=x.e?pic(x.g,x.e,'100vw',x.n,false):`<img alt="${x.n}" src="${x.u}">`};
 let hi=0;fill(0);fill(1);                                      // only load the current and next slide
 const setHero=n=>{hs[hi].classList.remove('on');hi=(n+hs.length)%hs.length;fill(hi);fill(hi+1);hs[hi].classList.add('on')};
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!document.hidden&&vis.home)setHero(hi+1)},4500);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!document.hidden&&vis.home)setHero(hi+1)},7500);
 
 // Portfolio
-const types=['All',...new Set(projects.map(p=>p.t))];
 const filters=$('#filters'),grid=$('#grid'),detail=$('#detail'),inner=$('#detailInner');
-types.forEach((t,i)=>{
-  const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',i==0);
-  b.onclick=()=>{[...filters.children].forEach(c=>c.setAttribute('aria-pressed',c===b));
-    build(t)};
-  filters.append(b);
-});
 const nVis=()=>innerWidth<=860?1:3,pCtrl=$('#pCtrl'),car=$('#carousel');
 function slider(el,gap,min){let busy=false;return dir=>{
   if(busy||el.children.length<=min())return;busy=true;
@@ -444,7 +511,7 @@ function build(t){
   grid.innerHTML='';grid.style.transition='none';grid.style.transform='none';
   projects.filter(p=>t==='All'||p.t===t).forEach(p=>{
     const c=document.createElement('button');c.className='card';c.dataset.t=p.t;c.dataset.id=p.id;
-    c.innerHTML=`<div class="ph lz" ${p.m.length?`style="background:url('${p.m[0].lqip}') center/cover"`:''}>${p.m.length?pic(p.s,p.m[0],'(max-width:860px) 100vw,33vw',p.n,false):`<img alt="${p.n}" src="${p.imgs[0]}">`}</div><h3>${p.n}</h3><div class="small">${p.t}, ${p.y}</div>`;
+    c.innerHTML=`<div class="ph lz" ${p.m.length?`style="background:url('${p.m[0].lqip}') center/cover"`:''}>${p.m.length?pic(p.s,p.m[0],'(max-width:860px) 100vw,33vw',p.n,false):`<img alt="${p.n}" src="${p.imgs[0]}">`}</div><h3>${p.n}</h3><div class="meta">${p.t} · ${p.y}</div>`;
     c.onclick=()=>openProject(p.id,true);grid.append(c);
   });
   pCtrl.hidden=grid.children.length<=nVis();
@@ -453,12 +520,10 @@ build('All');
 $('#pPrev').onclick=()=>pStep(-1);$('#pNext').onclick=()=>pStep(1);
 let hov=false;car.onmouseenter=()=>hov=true;car.onmouseleave=()=>hov=false;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(!calm)setInterval(()=>{if(!hov&&!document.hidden&&vis.portfolio&&!detail.classList.contains('open'))pStep(1)},3500);
-
 // Contact strip + map
 const mapWrap=$('#mapWrap'),mapBtn=$('#mapBtn'),mapFrame=$('#mapFrame');
 function setMap(o){mapWrap.classList.toggle('open',o);mapBtn.setAttribute('aria-expanded',o);mapBtn.textContent=o?'Close map':'Show map';
-  if(o){if(!mapFrame.src)mapFrame.src=mapFrame.dataset.src;setTimeout(()=>goTo($('#contact')),60)}}
+  if(o){if(!mapFrame.src)mapFrame.src=mapFrame.dataset.src;setTimeout(()=>goTo($('#contact'),-56),60)}}
 mapBtn.onclick=()=>setMap(!mapWrap.classList.contains('open'));
 document.querySelector('.nav a[href="#contact"]').addEventListener('click',()=>setMap(true));
 function openProject(id,scroll){
@@ -469,28 +534,34 @@ function openProject(id,scroll){
   inner.innerHTML=`<div class="dgrid">
    <div class="dhead"><h3>${p.n}</h3><button class="close" id="closeBtn">Close project</button></div>
    <dl class="dfacts"><div><dt>Type</dt><dd>${p.t}</dd></div><div><dt>Year</dt><dd>${p.y}</dd></div><div><dt>Location</dt><dd>${p.l}</dd></div><div><dt>Area</dt><dd>${p.a}</dd></div></dl>
-   <div class="dfeat"><div class="fi lz" data-k="0" style="aspect-ratio:${items[0].w}/${items[0].h};background-image:url('${items[0].lqip}')">${one(items[0],'(max-width:860px) 100vw,50vw',true)}</div><p class="ddesc" data-lenis-prevent tabindex="0">${p.d}</p></div>
+   <div class="dfeat"><div class="fi lz" data-k="0" style="aspect-ratio:${items[0].w}/${items[0].h};background-image:url('${items[0].lqip}')">${one(items[0],'(max-width:860px) 100vw,50vw',true)}</div><div class="dtext"><p class="ddesc" data-lenis-prevent tabindex="0">${p.d}</p></div></div>
    <div class="jg">${items.slice(1).map((e,i)=>`<div class="gi lz" data-k="${i+1}" data-a="${e.w/e.h}" style="background-image:url('${e.lqip}')">${one(e,'50vw')}</div>`).join('')}</div></div>`;
   layout();
   detail.classList.add('open');
   [...grid.children].forEach(c=>c.classList.toggle('sel',+c.dataset.id===id));
   $('#closeBtn').onclick=()=>{detail.classList.remove('open');[...grid.children].forEach(c=>c.classList.remove('sel'));goTo($('#filters'),-100)};
-  setTimeout(()=>goTo(filters),60);
+  setTimeout(()=>goTo(filters,-80),60);
 }
 
-// Awards toggle
-const aBtn=$('#awardsBtn'),aboutP=$('#aboutPane'),awardsP=$('#awardsPane');
-aBtn.onclick=()=>{const show=aBtn.getAttribute('aria-expanded')!=='true';
-  aBtn.setAttribute('aria-expanded',show);aBtn.textContent=show?'About':'Awards';
-  aboutP.classList.toggle('off',show);awardsP.classList.toggle('off',!show);
-  aboutP.scrollTop=0;awardsP.scrollTop=0};
+// Profile tabs + read more
+const tAbout=$('#tabAbout'),tAwards=$('#tabAwards'),aboutP=$('#aboutPane'),awardsP=$('#awardsPane');
+const tab=awards=>{tAbout.setAttribute('aria-selected',!awards);tAwards.setAttribute('aria-selected',awards);
+  aboutP.classList.toggle('off',awards);awardsP.classList.toggle('off',!awards);aboutP.scrollTop=0;awardsP.scrollTop=0};
+tAbout.onclick=()=>tab(false);tAwards.onclick=()=>tab(true);
+const awAll=$('#awardsAll'),awMore=$('#awardsMore');
+awAll.onclick=()=>{const open=awAll.getAttribute('aria-expanded')!=='true';
+  awAll.setAttribute('aria-expanded',open);awMore.hidden=!open;awAll.textContent=open?'Show fewer':'View all 8 awards'};
+const moreBtn=$('#moreBtn'),aShort=$('#aboutShort'),aFull=$('#aboutFull');
+moreBtn.onclick=()=>{const open=moreBtn.getAttribute('aria-expanded')!=='true';
+  moreBtn.setAttribute('aria-expanded',open);moreBtn.textContent=open?'Read less':'Read more';
+  aShort.hidden=open;aFull.hidden=!open;aboutP.scrollTop=0};
 
 // pile reel (team at work)
 const reel=$('#pile');
 (L('pile').length?L('pile'):IMAGES.studio).forEach((u,i)=>{const d=document.createElement('div');d.className='it lz';
   d.innerHTML=u.id?pic('pile',u,'(max-width:860px) 50vw,20vw','',i>5):`<img alt="" src="${pick(u,900+i,projects[i%projects.length].h)}">`;reel.append(d)});
 const rStep=slider(reel,12,()=>innerWidth<=860?2:5);
-if(!calm)setInterval(()=>{if(!document.hidden&&vis.left)rStep(1)},2500);
+if(!calm)setInterval(()=>{if(!document.hidden&&vis.left)rStep(1)},6000);
 
 // ===== Smooth scroll + section reveal =====
 let lenis=null;
@@ -500,11 +571,11 @@ if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 }
 function goTo(el,off=0){lenis?lenis.scrollTo(el,{offset:off,duration:1.4}):el.scrollIntoView({behavior:'smooth',block:'start'})}
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-  const t=document.querySelector(a.getAttribute('href'));if(t&&lenis){e.preventDefault();goTo(t)}}));
+  const t=document.querySelector(a.getAttribute('href'));if(t&&lenis){e.preventDefault();goTo(t,-56)}}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
-[['#portfolio',['h2','.phead','.carousel']],['#team',['h2','.tm','.grp']],['#statement',['h2','h3']],['#left',['.reel']]].forEach(([sec,list])=>{
-  list.forEach((q,i)=>{const el=document.querySelector(sec+' '+q);if(!el)return;
-    el.classList.add('rv');el.style.setProperty('--d',(i*.12)+'s');io.observe(el)});
+[['#portfolio',['.sh','.phead','.carousel']],['#team',['.sh','h2','.tm','.grp','.bridge','.grp.past']],['#statement',['h2','h3']],['#left',['.reel']]].forEach(([sec,list])=>{
+    list.forEach((q,i)=>{const el=document.querySelector(sec+' '+q);if(!el)return;
+    el.classList.add('rv');el.style.setProperty('--d',(i*.08)+'s');io.observe(el)});
 });
 
 // ===== Performance =====
@@ -535,14 +606,20 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose()
 let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)lbShow(lbk+(d<0?1:-1))});
 inner.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)lbOpen(+g.dataset.k)});
+// Active section in the nav
+const navLinks=[...document.querySelectorAll('.nav ul a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -54% 0px'});
+['home','statement','portfolio','team','left','contact'].forEach(id=>so.observe(document.getElementById(id)));
 </script>
 <script>
 (()=>{const l=document.getElementById('loader');if(!l)return;
+  if(document.documentElement.classList.contains('skip')){l.remove();return}
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const min=new Promise(r=>setTimeout(r,calm?500:2200));
+  const min=new Promise(r=>setTimeout(r,calm?500:1400));
   const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r));
   const cap=new Promise(r=>setTimeout(r,7000));
-  Promise.race([Promise.all([min,loaded]),cap]).then(()=>{l.classList.add('done');document.documentElement.classList.remove('loading');setTimeout(()=>l.remove(),800)});
+  Promise.race([Promise.all([min,loaded]),cap]).then(()=>{try{sessionStorage.setItem('loaded','1')}catch(e){}
+    l.classList.add('done');document.documentElement.classList.remove('loading');setTimeout(()=>l.remove(),800)});
 })();
 </script>
 </body>
